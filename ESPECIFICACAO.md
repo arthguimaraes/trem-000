@@ -355,7 +355,14 @@ Ao fim de cada etapa, o agente `diretor-de-arte` compara capturas de tela com os
 
 ## 6. Direção de arte e modelos-padrão
 
-### 6.1 Referência
+### 6.1 Alvo visual e referência
+
+**Ambiente realista, personagens estilizados.** Cenário e objetos parecem fotografados. Os autômatos são claramente uma criação de arte. Nenhum humano realista aparece no jogo.
+
+O realismo é buscado nesta ordem: iluminação, materiais, proporção e, por último, quantidade de geometria. Quando uma cena não convence, corrigir a luz e os materiais antes de acrescentar polígonos ou efeitos.
+
+Cada modelo-padrão é comparado com pelo menos três fotos reais do mesmo tipo de peça. As fotos servem de consulta, ficam fora do jogo e têm o endereço anotado na ficha.
+
 
 Carros de passageiros de aço inox dos anos 1950 e 1960, como os da Budd que rodaram no Brasil: chapa canelada por fora, madeira escura, couro, laminado e metal cromado por dentro. Usar fotos reais para proporção e construção. Não copiar logotipo nem nome de empresa real.
 
@@ -398,6 +405,7 @@ São doze materiais, e todo modelo usa somente eles:
 
 - Metálico vale 0 ou 1, sem meio-termo.
 - Rugosidade varia por mapa, sem valor chapado.
+- Madeira, couro, tecido e metal partem de texturas escaneadas (seção 7.5), ajustadas à paleta.
 - Variações de desgaste e umidade são parâmetros do mesmo material, e não materiais novos.
 - Criar um 13º material exige aprovação do Arthur.
 
@@ -469,7 +477,8 @@ Todas precisam estar no jogo final. Cada uma tem um lugar definido, e nenhuma é
 
 ### 7.5 PBR textures
 - **Onde:** em tudo, pelos doze materiais da seção 6.4.
-- **Como:** cor de base, rugosidade, metálico, normal e oclusão. Texturas procedurais do Blender, com mapas gerados, ou fotos com licença em `docs/licencas.md`.
+- **Como:** cor de base, rugosidade, metálico, normal e oclusão. Preferir texturas escaneadas de materiais reais com licença CC0, de fontes como Poly Haven e ambientCG, em 2K; 4K só no que o jogador aproxima. Textura procedural entra onde ficar melhor, como esmalte, sujeira, desgaste e umidade. Cada arquivo é registrado em `docs/licencas.md` com o endereço de origem.
+- **Contra repetição:** variar posição, tom e desgaste entre peças vizinhas. O mesmo nó da madeira não aparece duas vezes na mesma vista.
 - **Aceite:** os materiais convencem em luz neutra, âmbar e noturna, sem sombra pintada na cor de base.
 
 ### 7.6 Emissive bloom
@@ -513,6 +522,8 @@ Se faltar desempenho, reduzir nesta ordem: resolução do reflexo planar, resolu
 | Modelos | Blender 5.1 ou mais novo, exportados em `.glb` | Conector oficial |
 | Iluminação | Luz estática pré-calculada e poucas luzes dinâmicas | Interiores pequenos e desempenho |
 | Textos e horários | Arquivos JSON | Revisão automática e edição sem tocar no código |
+
+**Ponto de revisão da engine:** ao fim da etapa 2, o Arthur compara a sala de prova com o alvo da seção 6.1. Se a imagem não convencer depois de corrigidos luz e materiais, ele decide entre ajustar o estilo e trocar de engine. Depois da etapa 3, a engine não muda.
 
 A versão da Godot fica travada depois da etapa 0. Atualizar exige aprovação.
 
@@ -567,7 +578,7 @@ Uma etapa por vez. Ela termina quando os critérios passam, as evidências foram
 |---|---|---|---|
 | 0 | Ambiente | Seção 1.8 completa | |
 | 1 | Modelos-padrão 1 a 9 e os doze materiais | Folhas de contato coerentes entre si | **Aprovar o estilo** |
-| 2 | Sala de prova: meio carro com as oito tecnologias e uma bancada de física | Seção 7 aceita e testes da seção 11.11 passando na bancada, dentro das metas | **Aprovar a imagem** |
+| 2 | Sala de prova: meio carro com as oito tecnologias e uma bancada de física | Alvo visual da seção 6.1 atingido, seção 7 aceita e testes da seção 11.11 passando na bancada, dentro das metas | **Aprovar a imagem** |
 | 3 | Jogo completo em blocos cinzas, com relógio, rotas, falas e provas | O robô chega aos quatro finais | **Jogar e dizer se a dedução funciona** |
 | 4 | Autômato-base, Dalva e Brandt | Todos os movimentos, sem peça atravessando peça | **Aprovar os autômatos** |
 | 5 | Vagão 1 final | De 5 a 10 minutos com qualidade de jogo pronto, física e passada de detalhe incluídas | **Seguir, ajustar ou parar** |
