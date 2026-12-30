@@ -2,14 +2,16 @@
 
 Script: `arte/scripts/poltrona.py`. Peças: `estrutura`, `assento` e `encosto`.
 
-1. **Para que serve?** Leva um passageiro por horas. O apoio na altura da lombar e o assento inclinado para trás seguram o corpo na freada.
-2. **Como está presa?** Quatro sapatas aparafusadas no piso. O quadro pintado encaixa nos tubos por buchas, e dois braços de chapa seguram o encosto. O parafuso do braço de madeira entra por baixo do tubo e não foi modelado.
-3. **Quem gastou?** Quem senta gasta a frente e o fundo do assento. Quem levanta apoia a mão na ponta do braço. Quem anda no corredor segura a alça de trás.
+1. **Para que serve?** Leva um passageiro por horas. O assento é baixo e mais fundo atrás, o encosto reclina 19° e a cabeça tem almofada própria. As abas do encosto seguram a cabeça de quem dorme.
+2. **Como está presa?** O corpo assenta em um pé de inox recuado, soldado a uma chapa com seis parafusos no piso. O encosto encaixa entre os braços.
+3. **Quem gastou?** Quem senta gasta a frente e o fundo do assento. A cabeça gasta o meio do apoio. Quem levanta apoia a mão na ponta do braço. Quem anda no corredor segura a alça de trás, e os sapatos batem no pé de inox.
 4. **E se eu remover?** Os passageiros ficam em pé, e o jogador perde o lugar que cada um ocupava na hora do crime.
 
-**Medidas:** 622 × 761 × 1034 mm, sete gomos, encosto a 14°. Está perto do limite de 8.000 triângulos: detalhe novo pede corte em outro lugar.
+**Medidas:** 793 × 923 × 1055 mm. Assento a cerca de 43 cm do piso na frente, com 53 cm entre os braços. Seis gomos. Duas fileiras deixam 1,10 m de corredor. O limite é de 15.000 triângulos, exceção do Arthur (`TRIANGULOS_POLTRONA`).
 
-**Referências:**
-- Interior do Jupiter, da CB&Q, 1968: https://commons.wikimedia.org/wiki/File:19680120_06_CB%26Q_Jupiter_interior.jpg. Proporção de poltrona de carro americano.
-- Poltrona do Sm6 finlandês: https://commons.wikimedia.org/wiki/File:VR_Sm6_ekstra_plus_seat_2025-11-03.jpg. Couro com braço de madeira.
-- Série E655 japonesa: https://commons.wikimedia.org/wiki/File:Series_E655_genuine_leather_seat.jpg. Braço de madeira sobre base de metal.
+**Referências, vistas em 30/12/2026:**
+- Interior do Jupiter, da CB&Q, fotografado em 1968: https://commons.wikimedia.org/wiki/File:19680120_06_CB%26Q_Jupiter_interior.jpg. Poltrona individual, abas na altura da cabeça e estofado até embaixo.
+- Streamliner da Illinois Terminal: https://commons.wikimedia.org/wiki/File:Illinois_Terminal_Railroad_Streamliner_interior.JPG. Encosto alto e reclinado, assento fundo e braço grosso.
+- Carro de passageiros do California Zephyr: https://commons.wikimedia.org/wiki/File:California_Zephyr_coach_car.jpg. Braço estofado largo, metal na frente do braço e lateral fechada.
+
+**Diferenças em relação às fotos:** nelas o estofado é de tecido e o apoio de cabeça leva um pano branco. Aqui o couro foi mantido, a pedido do Arthur, e o apoio é uma almofada de couro.

@@ -230,13 +230,15 @@ class Malha:
             bmesh.ops.triangulate(bm, faces=[face])
         self.juntar(bm, material, matriz, desgaste, 0.0, veio, False)
 
-    def almofada(self, minimo, maximo, raio, divisoes, material, forma=None, matriz=VERTICAL, desgaste=None, veio=2, escondida=None):
+    def almofada(self, minimo, maximo, raio, divisoes, material, forma=None, matriz=VERTICAL, desgaste=None, veio=2, escondida=None,
+                 angulos=(45, 22.5, 0)):
         """Caixa macia em grade fina, que aceita deformação. `forma(p, n)` devolve o novo lugar de cada ponto.
+        `angulos` são os cortes de meio canto: mais ângulos, canto mais redondo.
         `escondida` é a face (eixo, 0 ou 1) coberta por outra peça: vira um polígono só."""
         a, b = Vector(minimo), Vector(maximo)
         passos = []
         for i in range(3):
-            canto = [raio * (1 - math.tan(math.radians(g))) for g in (45, 22.5, 0)]
+            canto = [raio * (1 - math.tan(math.radians(g))) for g in angulos]
             n = divisoes[i]
             miolo = [a[i] + raio + (b[i] - a[i] - 2 * raio) * k / n for k in range(1, n)]
             passos.append([a[i] + c for c in canto] + miolo + [b[i] - c for c in reversed(canto)])

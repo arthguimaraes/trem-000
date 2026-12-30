@@ -22,6 +22,7 @@ TEXTURA_CENARIO = 512  # px/m
 TEXTURA_PERTO = 1024
 
 TRIANGULOS_OBJETO = (500, 8000)
+TRIANGULOS_POLTRONA = (500, 15000)  # exceção aprovada pelo Arthur: a peça grande que se vê de perto
 TRIANGULOS_AUTOMATO = 40000
 
 PALETA = {

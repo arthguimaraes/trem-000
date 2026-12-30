@@ -1,4 +1,4 @@
-"""Poltrona do trem: almofadas de couro em gomos, laterais de tubo cromado e braço de jacarandá.
+"""Poltrona de passageiro dos anos 50: assento baixo e fundo, laterais fechadas, braços grossos e encosto com apoio de cabeça.
 Origem no chão, no meio da peça. Quem senta olha para -Y."""
 import math
 import sys
@@ -8,23 +8,24 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mathutils import Matrix, Vector, noise
 
 from kit import COSTAS, Malha, circulo, em, exportar, perto, retangulo
-from padroes import CHANFRO_METAL, CHANFRO_MOVEL
+from padroes import CHANFRO_METAL, TRIANGULOS_POLTRONA
 
-LARGO, RAIO, GOMOS = 0.50, 0.030, 7
-ASSENTO = em(0, -0.035, 0.305, Matrix.Rotation(math.radians(-4), 4, "X"))
-ENCOSTO = em(0, 0.150, 0.400, Matrix.Rotation(math.radians(-14), 4, "X"))
-FUNDO, GROSSO = 0.52, 0.135  # assento
-ALTO, FINO = 0.66, 0.120  # encosto
-LATERAL = 0.285
-LADO = Matrix.Rotation(math.radians(90), 4, "Y")
+REDONDO = (45, 30, 15, 0)
+VAO = 0.265  # meia largura entre os braços
+GOMOS = 6
+# Assento: caixa local e inclinação. O fundo é mais baixo que a frente.
+ASSENTO = em(0, -0.080, 0.262, Matrix.Rotation(math.radians(-6), 4, "X"))
+A_LARGO, A_FUNDO, A_GROSSO, A_RAIO = 2 * VAO - 0.006, 0.60, 0.165, 0.040
+# Encosto reclinado.
+ENCOSTO = em(0, 0.150, 0.345, Matrix.Rotation(math.radians(-19), 4, "X"))
+E_LARGO, E_BASE, E_ALTO, E_GROSSO, E_RAIO = 2 * VAO - 0.006, -0.040, 0.760, 0.150, 0.042
+APOIO = (0.535, 0.725)  # altura do apoio de cabeça
+CORPO_Z, BRACO_Z = 0.088, 0.585
 
 
-def gomos(x, borda):
-    """0 no fundo da costura entre dois gomos, 1 no meio do gomo. `borda` apaga os gomos perto do vivo."""
-    meio = LARGO / 2 - RAIO
-    if abs(x) >= meio:
-        return 1.0
-    return 1 - (1 - abs(math.sin(math.pi * (x + meio) / (2 * meio / GOMOS)))) * borda
+def rampa(v, a, b):
+    t = min(1, max(0, (v - a) / (b - a)))
+    return t * t * (3 - 2 * t)
 
 
 def ruga(p):
@@ -32,31 +33,50 @@ def ruga(p):
     return 0.0022 * noise.noise(p * 11) + 0.0009 * noise.noise(p * 37)
 
 
-def vivo(malha, largura, altura, matriz):
-    """Cordão de couro que esconde a costura em volta da almofada."""
-    recuo = RAIO * 0.29
-    pontos = [(x, y, 0) for x, y in retangulo(largura - 2 * recuo, altura - 2 * recuo, RAIO * 0.71, seg=3, lados=(3, 3))(0)]
-    pontos = [matriz @ Vector(p) for p in pontos + pontos[:1]]
-    malha.tubo(pontos, [(0.0042, 0.0042, 2)] * len(pontos), "couro", lados=5, cima=(matriz.to_3x3() @ Vector((0, 0, 1))),
-               desgaste=lambda p: 0.2)
+def sulco(x, largo, raio):
+    """1 no fundo da costura entre dois gomos, 0 no meio do gomo."""
+    meio = largo / 2 - raio
+    return 0.0 if abs(x) >= meio else 1 - abs(math.sin(math.pi * (x + meio) / (2 * meio / GOMOS)))
+
+
+def vivo(malha, contorno, matriz, cima, lados=6, raio=0.0042):
+    """Cordão de couro que esconde a costura. `contorno` já vem na forma da almofada."""
+    pontos = [matriz @ Vector(p) for p in contorno]
+    malha.tubo(pontos, [(raio, raio, 2)] * len(pontos), "couro", lados=lados, cima=matriz.to_3x3() @ Vector(cima), desgaste=lambda p: 0.2)
 
 
 def assento():
     a = Malha("assento", ASSENTO.translation)
-    y0, y1 = -FUNDO / 2, FUNDO / 2
+    y0, y1 = -A_FUNDO / 2, A_FUNDO / 2
 
     def forma(p, n):
+        # A frente cai em curva, para não prender a perna.
+        p = p - Vector((0, 0, 0.030 * rampa(-p.y, 0.16, 0.30) * p.z / A_GROSSO))
         if n.z < 0.2:
-            return p + n * (0.006 * max(0, 1 - abs(p.z / GROSSO - 0.45) * 2) + ruga(p))
-        cheio = max(0, 1 - (2 * p.x / LARGO) ** 4) * max(0, 1 - (2 * p.y / FUNDO) ** 4)
-        # Fundo onde a pessoa senta, a um palmo do encosto.
-        sentado = 0.016 * perto(p, (0, 0.06, p.z), (0.21, 0.20, 1))
-        return p + Vector((0, 0, 0.022 * cheio - sentado - 0.010 * (1 - gomos(p.x, min(1, cheio * 1.6))) + ruga(p)))
+            return p + n * (0.007 * max(0, 1 - abs(p.z / A_GROSSO - 0.45) * 2) + ruga(p))
+        cheio = max(0, 1 - (2 * p.x / A_LARGO) ** 4) * max(0, 1 - (2 * p.y / A_FUNDO) ** 6)
+        sentado = 0.016 * perto(p, (0, 0.03, p.z), (0.21, 0.20, 1))
+        return p + Vector((0, 0, 0.026 * cheio - sentado - 0.010 * sulco(p.x, A_LARGO, A_RAIO) * min(1, cheio * 1.6) * rampa(p.y, y0 + 0.03, y0 + 0.13) + ruga(p)))
 
-    uso = lambda p: 0.16 + 0.55 * perto(p, (0, -0.27, 0.45), (0.24, 0.16, 0.10)) + 0.35 * perto(p, (0, 0.03, 0.44), (0.2, 0.2, 0.1))
-    a.almofada((-LARGO / 2, y0, 0), (LARGO / 2, y1, GROSSO), RAIO, (GOMOS * 4, 6, 1), "couro", forma, ASSENTO, uso, escondida=(2, 0))
-    vivo(a, LARGO, FUNDO, ASSENTO @ em(0, 0, GROSSO - RAIO * 0.29))
+    uso = lambda p: 0.14 + 0.78 * perto(p, (0, -0.36, 0.43), (0.24, 0.12, 0.10)) + 0.35 * perto(p, (0, -0.04, 0.42), (0.2, 0.2, 0.1))
+    a.almofada((-A_LARGO / 2, y0, 0), (A_LARGO / 2, y1, A_GROSSO), A_RAIO, (GOMOS * 7, 7, 1), "couro", forma, ASSENTO, uso, escondida=(2, 0))
+    recuo = A_RAIO * 0.24
+    borda = [(x, y, A_GROSSO - recuo - 0.030 * rampa(-y, 0.16, 0.30))
+             for x, y in retangulo(A_LARGO - 2 * recuo, A_FUNDO - 2 * recuo, A_RAIO * 0.71, seg=4, lados=(4, 7))(0)]
+    vivo(a, borda + borda[:1], ASSENTO, (0, 0, 1))
     return a
+
+
+def curva_encosto(p):
+    """Alarga acima dos braços, traz as abas para a frente na altura da cabeça e arredonda o topo."""
+    x, y, z = p
+    acima = rampa(z, 0.12, 0.50)
+    lado = min(1, abs(x) / (E_LARGO / 2))
+    x *= 1 + 0.150 * acima
+    y -= 0.060 * rampa(z, 0.36, 0.56) * lado ** 3
+    y -= 0.040 * rampa(z, 0.10, E_ALTO) * max(0, y / E_GROSSO)  # afina para cima
+    z -= 0.034 * lado ** 3 * rampa(z, 0.55, E_ALTO)
+    return Vector((x, y, z))
 
 
 def encosto():
@@ -64,78 +84,99 @@ def encosto():
 
     def forma(p, n):
         if n.y > -0.2:
-            return p + n * ruga(p)
-        z = p.z / ALTO
-        cheio = max(0, 1 - (2 * p.x / LARGO) ** 4) * max(0, 1 - (2 * z - 1) ** 4)
-        lombar = 0.020 * math.exp(-((z - 0.30) / 0.16) ** 2) + 0.012 * math.exp(-((z - 0.88) / 0.09) ** 2)
-        costas = 0.008 * perto(p, (0, p.y, 0.40), (0.20, 1, 0.14))
-        return p - Vector((0, (0.010 + lombar) * cheio - costas - 0.010 * (1 - gomos(p.x, min(1, cheio * 1.6))) + ruga(p), 0))
+            return curva_encosto(p) + n * ruga(p)
+        z = (p.z - E_BASE) / (E_ALTO - E_BASE)
+        cheio = max(0, 1 - (2 * p.x / E_LARGO) ** 4) * max(0, 1 - (2 * z - 1) ** 6)
+        lombar = 0.024 * math.exp(-((p.z - 0.20) / 0.11) ** 2)
+        # Os gomos morrem embaixo do apoio de cabeça.
+        costura = 0.010 * sulco(p.x, E_LARGO, E_RAIO) * min(1, cheio * 1.6) * (1 - rampa(p.z, APOIO[0] - 0.04, APOIO[0]))
+        return curva_encosto(p) - Vector((0, (0.012 + lombar) * cheio - costura + ruga(p), 0))
 
-    uso = lambda p: 0.14 + 0.6 * perto(p, (0, 0.24, 1.0), (0.15, 0.14, 0.10)) + 0.3 * perto(p, (0, 0.18, 0.72), (0.2, 0.15, 0.2))
-    e.almofada((-LARGO / 2, 0, 0.005), (LARGO / 2, FINO, ALTO), RAIO, (GOMOS * 4, 1, 8), "couro", forma, ENCOSTO, uso, escondida=(1, 1))
-    vivo(e, LARGO, ALTO - 0.005, ENCOSTO @ em(0, RAIO * 0.29, ALTO / 2 + 0.0025, Matrix.Rotation(math.radians(90), 4, "X")))
-    # Casco de chapa pintada: é o que o passageiro de trás vê.
-    chute = lambda p: 0.15 + 0.6 * perto(p, (0.05, p.y, 0.48), (0.2, 1, 0.12))
-    e.pilha(retangulo(LARGO - 0.012, ALTO - 0.02, 0.028, seg=3, lados=(3, 4)), [(0.004, -0.004), (0, 0), (0, 0.006), (0.004, 0.010), (0.012, 0.012)],
-            "ferro_pintado", matriz=ENCOSTO @ em(0, FINO, ALTO / 2 + 0.002, COSTAS), desgaste=chute)
-    for x in (-0.215, 0.215):
-        for z in (0.045, 0.62):
-            e.parafuso(ENCOSTO @ em(x, FINO + 0.012, z, COSTAS))
+    uso = lambda p: 0.14 + 0.35 * perto(p, (0, 0.20, 0.66), (0.2, 0.15, 0.2)) + 0.4 * perto(p, (0, 0.46, 1.03), (0.30, 0.10, 0.06))
+    e.almofada((-E_LARGO / 2, 0, E_BASE), (E_LARGO / 2, E_GROSSO, E_ALTO), E_RAIO, (GOMOS * 4, 1, 15), "couro", forma, ENCOSTO, uso)
+    recuo, meio = E_RAIO * 0.29, (E_BASE + E_ALTO) / 2
+    for y in (recuo, E_GROSSO - recuo):
+        borda = [curva_encosto((x, y, meio + z)) for x, z in retangulo(E_LARGO - 2 * recuo, E_ALTO - E_BASE - 2 * recuo, E_RAIO * 0.71, seg=4, lados=(8, 15))(0)]
+        vivo(e, borda + borda[:1], ENCOSTO, (0, 1, 0))
+
+    # Apoio de cabeça: almofada solta, presa pela costura de baixo.
+    z0, z1, largo, raio = *APOIO, 0.400, 0.030
+
+    def macio(p, n):
+        u, v = 2 * p.x / largo, 2 * (p.z - z0) / (z1 - z0) - 1
+        cheio = max(0, 1 - u ** 4) * max(0, 1 - v ** 4)
+        cabeca = 0.012 * perto(p, (0, p.y, (z0 + z1) / 2), (0.10, 1, 0.07))
+        return curva_encosto(p) - Vector((0, 0.020 * cheio - cabeca + ruga(p), 0)) if n.y < -0.2 else curva_encosto(p) + n * ruga(p)
+
+    cabelo = lambda p: 0.2 + 0.70 * perto(p, (0, 0.30, 0.94), (0.13, 0.14, 0.10))
+    e.almofada((-largo / 2, -0.038, z0), (largo / 2, 0.030, z1), raio, (10, 1, 6), "couro", macio, ENCOSTO, cabelo, escondida=(1, 1))
+    recuo = raio * 0.29
+    borda = [curva_encosto((x, -0.038 + recuo, (z0 + z1) / 2 + z)) for x, z in retangulo(largo - 2 * recuo, z1 - z0 - 2 * recuo, raio * 0.71, seg=3, lados=(4, 6))(0)]
+    vivo(e, borda + borda[:1], ENCOSTO, (0, 1, 0), raio=0.0036)
+
     # Alça para quem anda no corredor com o trem em movimento.
-    fora = FINO + 0.012
-    alca = [(-0.11, fora - 0.002, 0.575), (-0.11, fora + 0.018, 0.575), (-0.104, fora + 0.030, 0.575), (-0.09, fora + 0.035, 0.575), (0, fora + 0.036, 0.575),
-            (0.09, fora + 0.035, 0.575), (0.104, fora + 0.030, 0.575), (0.11, fora + 0.018, 0.575), (0.11, fora - 0.002, 0.575)]
-    e.tubo([ENCOSTO @ Vector(p) for p in alca], [(0.0085, 0.0085, 2)] * len(alca), "cromo", lados=8, desgaste=lambda p: 0.75)
-    for x in (-0.11, 0.11):
-        e.pilha(circulo(0.016, 14), [(0, -0.001), (0, 0.002), (0.003, 0.004)], "cromo", matriz=ENCOSTO @ em(x, fora, 0.575, COSTAS))
+    fora = curva_encosto((0, E_GROSSO, 0.640)).y
+    arco = [(-0.130, fora - 0.006, 0.640)] + [(-0.130 + 0.030 * (1 - math.cos(t)), fora + 0.006 + 0.030 * math.sin(t), 0.640) for t in (i * math.pi / 12 for i in range(7))]
+    alca = arco + [(-x, y, z) for x, y, z in arco[::-1]]
+    e.tubo([ENCOSTO @ Vector(p) for p in alca], [(0.0085, 0.0085, 2)] * len(alca), "cromo", lados=14, desgaste=lambda p: 0.75)
+    for x in (-0.130, 0.130):
+        e.pilha(circulo(0.018, 20), [(0, -0.008), (0, 0.003), (0.003, 0.005)], "cromo", matriz=ENCOSTO @ em(x, fora, 0.640, COSTAS))
     return e
 
 
-def curva(pontos, raio, seg=4):
-    """Caminho com os cantos arredondados."""
-    saida = [Vector(pontos[0])]
-    for a, b, c in zip(pontos, pontos[1:], pontos[2:]):
-        a, b, c = Vector(a), Vector(b), Vector(c)
-        entra, sai = b + (a - b).normalized() * raio, b + (c - b).normalized() * raio
-        saida += [entra.lerp(b, t).lerp(b.lerp(sai, t), t) for t in (i / seg for i in range(seg + 1))]
-    return saida + [Vector(pontos[-1])]
+def curva_lateral(p):
+    """A lateral avança um pouco no alto e acompanha a inclinação do encosto atrás."""
+    alto = (p.z - CORPO_Z) / (BRACO_Z - CORPO_Z)
+    t = (p.y + 0.340) / 0.640
+    return Vector((p.x, p.y - 0.030 * alto * (1 - t) + 0.115 * alto * t * t, p.z))
 
 
 def estrutura():
     s = Malha("estrutura")
-    # Quadro que carrega as almofadas, com a testeira de inox na frente.
-    s.caixa((-0.235, -0.240, -0.040), (0.235, 0.268, 0.002), "ferro_pintado", CHANFRO_MOVEL, matriz=ASSENTO)
-    s.caixa((-0.237, -0.2430, -0.037), (0.237, -0.2395, 0.0), "inox_escovado", CHANFRO_METAL, veio=0, divisoes=(6, 1, 1), matriz=ASSENTO,
-            desgaste=lambda p: 0.3 + 0.6 * perto(p, (0, p.y, 0.27), (0.2, 1, 0.05)))
-    for x in (-0.17, 0.17):  # braços que seguram o encosto
-        s.caixa((x - 0.016, FINO + 0.0115, -0.120), (x + 0.016, FINO + 0.0185, 0.130), "ferro_pintado", CHANFRO_MOVEL, matriz=ENCOSTO)
-        s.caixa((x - 0.016, 0.262, -0.034), (x + 0.016, 0.292, -0.010), "ferro_pintado", CHANFRO_MOVEL, matriz=ASSENTO)
-        for z in (0.07,):
-            s.parafuso(ENCOSTO @ em(x, FINO + 0.0185, z, COSTAS))
+    # Pé de inox recuado, em cima da chapa que o parafusa no piso: o trem freia.
+    s.pilha(retangulo(0.730, 0.640, 0.030, seg=6), [(0, 0), (0, 0.005), (CHANFRO_METAL, 0.006), (0.050, 0.006)], "inox_escovado",
+            matriz=em(0, -0.020, 0), desgaste=lambda p: 0.45)
+    chute = lambda p: 0.2 + 0.6 * perto(p, (0.05, -0.31, 0.05), (0.26, 0.05, 0.05))
+    s.pilha(retangulo(0.670, 0.580, 0.040, seg=6, lados=(6, 4)), [(0, 0.004), (0, 0.020), (0, 0.092)], "inox_escovado", matriz=em(0, -0.020, 0), desgaste=chute)
+    for x in (-0.345, 0, 0.345):
+        for y in (-0.325, 0.285):
+            s.parafuso(em(x * 0.985, y, 0.006), seg=14)
+
+    # Corpo estofado sob o assento.
+    pano = lambda p, n: p + n * ruga(p)
+    canela = lambda p: 0.15 + 0.45 * perto(p, (0, -0.35, 0.16), (0.25, 0.08, 0.10))
+    s.almofada((-0.285, -0.345, CORPO_Z), (0.285, 0.305, 0.290), 0.022, (1, 1, 1), "couro", pano, desgaste=canela, escondida=(2, 0))
+
     for lado in (-1, 1):
-        x = lado * LATERAL
-        frente, tras = (-0.225, 0.262), (0.215, 0.262)
-        caminho = curva([(x, frente[0], 0.004), (x, -0.262, 0.563), (x, 0.140, 0.563), (x, tras[1], 0.004)], 0.075)
-        s.tubo(caminho, [(0.0080, 0.0140, 2.6)] * len(caminho), "cromo", lados=10, cima=(1, 0, 0), desgaste=lambda p: 0.25)
-        # Buchas que prendem o quadro no tubo.
-        for y, z in ((-0.243, 0.301), (0.207, 0.269)):
-            a, b = sorted((lado * 0.232, x))
-            s.pilha(circulo(0.0115, 10), [(0.001, 0), (0, 0.001), (0, b - a - 0.001), (0.001, b - a)], "cromo", matriz=em(a, y, z, LADO))
-            s.parafuso(em(x + lado * 0.0135, y, z, Matrix.Rotation(math.radians(90 * lado), 4, "Y")), raio=0.0055)
-        for y in (frente[0], tras[1]):  # sapatas parafusadas no piso: o trem freia
-            s.pilha(retangulo(0.044, 0.110, 0.012, seg=2), [(0, 0), (0, 0.004), (CHANFRO_METAL, 0.005), (0.004, 0.005)], "inox_escovado",
-                    matriz=em(x, y, 0), desgaste=lambda p: 0.5)
-            for dy in (-0.040, 0.040):
-                s.parafuso(em(x, y + dy, 0.005))
-        # Braço de madeira. A mão gasta a ponta quando a pessoa se levanta.
-        mao = lambda p: 0.1 + 0.8 * perto(p, (x, -0.285, 0.60), (0.05, 0.085, 0.05)) + 0.35 * perto(p, (x, -0.08, 0.60), (0.05, 0.2, 0.04))
-        s.almofada((x - 0.026, -0.300, 0.5735), (x + 0.026, 0.120, 0.6015), 0.0125, (1, 5, 1), "jacaranda_verniz",
-                   lambda p, n: p + Vector((0, 0, 0.004 * max(n.z, 0) * (1 - ((p.x - x) / 0.026) ** 2))), desgaste=mao, veio=1)
+        x0, x1 = sorted((lado * (VAO + 0.006), lado * 0.383))
+        centro = (x0 + x1) / 2
+
+        def painel(p, n):
+            bojo = 0.008 * max(0, 1 - ((p.y + 0.02) / 0.30) ** 4) * max(0, 1 - ((p.z - 0.29) / 0.20) ** 4)
+            return curva_lateral(p) + n * (ruga(p) + bojo * (n.x * lado > 0.5))
+
+        s.almofada((x0, -0.340, CORPO_Z), (x1, 0.300, 0.515), 0.030, (1, 8, 4), "couro", painel,
+                   desgaste=lambda p: 0.14 + 0.35 * perto(p, (p.x, -0.34, 0.14), (1, 0.12, 0.08)), escondida=(2, 0))
+
+        # Braço largo, que cai na ponta. A mão gasta a frente quando a pessoa se levanta.
+        def braco(p, n):
+            q = curva_lateral(p)
+            q.z += 0.010 * rampa(p.y, 0.0, 0.30) - 0.014 * rampa(-p.y, 0.22, 0.40)
+            return q + n * ruga(p) + Vector((0, 0, 0.009 * max(n.z, 0) * max(0, 1 - ((p.x - centro) / 0.07) ** 2)))
+
+        mao = lambda p: 0.14 + 0.82 * perto(p, (centro, -0.40, 0.56), (0.08, 0.11, 0.07)) + 0.3 * perto(p, (centro, -0.12, 0.59), (0.06, 0.2, 0.04))
+        s.almofada((centro - 0.068, -0.385, 0.470), (centro + 0.068, 0.300, BRACO_Z), 0.034, (3, 9, 1), "couro", braco, desgaste=mao, veio=1, angulos=REDONDO)
+        # Friso cromado na frente da lateral, do pé até o braço.
+        subida = [curva_lateral(Vector((centro, -0.3405, z))) for z in (0.100, 0.23, 0.36, 0.485)]
+        s.tubo(subida, [(0.0040, 0.0190, 5)] * len(subida), "cromo", lados=12, cima=(1, 0, 0), desgaste=lambda p: 0.3)
+        for z in (0.118, 0.440):
+            p = curva_lateral(Vector((centro, -0.3445, z)))
+            s.parafuso(em(*p, Matrix.Rotation(math.radians(90), 4, "X")), seg=14, raio=0.0036)
     return s
 
 
 def gerar(saida):
-    exportar(saida, [estrutura(), assento(), encosto()], (0.622, 0.7606, 1.0343))
+    exportar(saida, [estrutura(), assento(), encosto()], (0.7934, 0.9226, 1.0548), limite=TRIANGULOS_POLTRONA)
 
 
 if __name__ == "__main__":
