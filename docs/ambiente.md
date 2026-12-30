@@ -8,7 +8,8 @@ Conferido em 30 de dezembro de 2026.
 | Placa de vídeo | GeForce RTX 5060, 8 GB, driver 621.47 | |
 | Godot, sem .NET | 4.8.stable.official.6b1d9928d | `%LOCALAPPDATA%\Microsoft\WinGet\Links\godot.exe` |
 | Blender | 5.3.1 | `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` |
-| Conector do Blender Lab | | `%USERPROFILE%\.local\bin\blender-mcp.exe`, porta 9876 |
+| Conector do Blender Lab, servidor | 1.0.2 | `%USERPROFILE%\.local\bin\blender-mcp.exe` |
+| Conector do Blender Lab, add-on | 1.0.3 | `%APPDATA%\Blender Foundation\Blender\5.3\extensions\lab_blender_org\mcp`, porta 9876 |
 | uv | 0.14.0 | `%LOCALAPPDATA%\Microsoft\WinGet\Links\uv.exe` |
 | Python usado pelo `uv run` | 3.13.17 | gerenciado pelo uv |
 | Git | 2.56.1 | `C:\Program Files\Git\cmd\git.exe` |
@@ -21,4 +22,4 @@ Conferido em 30 de dezembro de 2026.
 
 ## Hook Stop
 
-Fica em `.claude/settings.json` e roda `ferramentas/verificar.py --hook` quando o Claude Code vai encerrar. Se algo falha, o erro volta para ele corrigir. Se continuar falhando na parada seguinte, ele pode parar, e o Arthur recebe o aviso.
+Fica em `.claude/settings.json` e roda `ferramentas/verificar.py --hook` quando o Claude Code vai encerrar. Se algo falha, ou se a própria verificação quebra, o erro volta para ele corrigir. Se continuar falhando na parada seguinte, ele pode parar, e o Arthur recebe o aviso.
