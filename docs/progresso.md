@@ -1,6 +1,39 @@
 # Progresso
 
-**Etapa atual:** 1, modelos-padrão. F06 a F09 comprovadas. A etapa 2 não começou.
+**Etapa atual:** 2A, imagem, primeira parte: antisserrilhado, reflexo planar e emenda da luminária. Interrompida em 30/12/2026, às 18h25, porque o PC precisou ser desligado. A etapa 1 está fechada.
+
+## Etapa 2A, primeira parte: onde parou
+
+**Pronto e gravado no projeto:**
+- MSAA 8x, sem SMAA. Os pontos nas bordas apareciam nos cinco métodos comparados; o TAA só os atenuava e borrava a imagem. Números em `docs/desempenho.md`.
+- Causas corrigidas: limitador de rugosidade, mapa de sombra de 8192 com filtro 3, fresta de 2 mm entre a moldura e o peitoril, e modelos de longe (`<peça>_longe.glb`) para janela, luminária, módulos de parede e teto, poltrona e porta. Os modelos aprovados não mudaram.
+- Reflexo planar em `prova_reflexo.tscn`: a porta aparece só no vidro. A imagem do espelho tem o tamanho da janela na tela, e não a meia resolução da seção 7.3.
+- Proposta da luminária sem a emenda, em `arte/propostas/luminaria.glb`. A causa era um risco comprido da textura cruzando o aro.
+- Provas em `capturas/etapa2/`, regravadas com o estado final. A principal é `pontos_antes_depois/`, com 30 quadros a 300%.
+
+**Avaliação do `artista-tecnico`, primeira rodada: não mostrar ainda, cinco impedimentos.** O que foi feito com cada um, ainda sem nova avaliação dele:
+1. Pontos pretos no alto da janela: corrigidos. O MSAA lia o peso do vértice fora do triângulo; agora ele fica preso entre 0 e 1 em `trem.gdshader` e `vidro.gdshader`.
+2. Linha pontilhada na almofada da porta: corrigida no modelo de longe, com uma face só na moldura. A menos de 1 m, o modelo aprovado ainda tem o defeito.
+3. Troca a 1 m sem folga: corrigida em `nivel_detalhe.gd`, com 5 cm de folga. Testada indo e voltando entre 0,97 e 1,03 m, sem alternar e sem buraco.
+4. Tracejado no friso do alto da parede: corrigido no modelo de longe. O texto de `docs/desempenho.md` agora conta o que piorou.
+5. A distância da troca é medida até o centro da peça. Perto da parede, o friso do alto já aparece no modelo de longe com o olho a uns 65 cm dele. Falta dizer isso ao Arthur no pedido de aprovação. A imagem está em `troca_a_1m.png`.
+
+**Pela metade:**
+- Abrir e olhar `troca_a_1m.png`, `perto_antes_depois.png`, `reflexo_*.png` e `serrilhado_*.png`, regravadas no fim e ainda não conferidas.
+- Pedir ao `artista-tecnico`, em uma chamada nova, que aprove ou recuse as correções. Depois chamar o `diretor-de-arte`, que ainda não rodou.
+- Medir de novo o desempenho: `desempenho.gd`, `-- metodos` e `-- reflexo`, um por vez.
+- Registrar em `docs/decisoes.md` a resolução do espelho.
+
+**Falta decidir (Arthur), depois das avaliações:**
+- Aprovar os seis modelos de longe. Eles já estão ativos nas cenas de prova.
+- Aprovar a proposta da luminária. Se aceitar, `proposta` vira o padrão de `arte/scripts/luminaria.py`.
+- Grelha do teto: a sombra em dentes continua e descumpre a 7.10. A saída testada tira a sombra das próprias lâminas e deixa a grelha mais clara: `grelha_teto_opcao.png`.
+
+**Próximo passo:** terminar a lista "Pela metade", mostrar ao Arthur e parar. Luz, névoa, raios, piso molhado e bloom só depois da resposta dele. F10 a F18 e F60 continuam em `false`.
+
+**Bom saber:** `ferramentas/pontos.py` compara com uma cópia do projeto sem as correções. Ela estava na pasta temporária da sessão (`C:\Users\Usuario\AppData\Local\Temp\claude\s\643835110565\scratchpad\antes`) e não está no Git. Se a pasta sumir, as imagens do "antes" já estão gravadas.
+
+## Etapa 1, fechada
 
 **Pronto:**
 - Medidas, paleta e doze materiais (F06 e F07). Prova da F06, em uma cópia: porta 5 cm mais larga e mais alta e janela 5 cm mais larga em `padroes.py`. A porta, a janela e o vão do módulo de parede acompanharam sozinhos, e as outras peças não mudaram.
@@ -27,7 +60,6 @@
 - Piloto de som (F63): criar `ferramentas/ouvir.html`. Os sons da louça de hoje são sintetizados e não passaram pela escolha do Arthur, então não estão prontos. A seção 14.1 pede gravação real para louça.
 
 - Achados do `artista-tecnico` para a etapa 2: testar cedo a marca da mão e de objetos pequenos no assento e no braço da poltrona, que têm poucas divisões da frente para trás (corrigir isso muda uma peça aprovada); repartir a massa dos cacos pelo tamanho de cada um; dar colisor à porta, à parede, ao teto e à poltrona.
-- `project.godot` ainda não liga o antisserrilhado. As folhas usam MSAA próprio e saem mais limpas que o jogo.
 
 **Fechamento da etapa 1:**
 - `artista-tecnico`: aprovado, sem impedimento.
@@ -39,7 +71,7 @@
 - `audio_bruto/sons.txt` lista sons CC BY e CC BY-NC. A seção 14.2 só aceita CC0 do Freesound e proíbe a restrição não comercial. Decidir antes do piloto de som.
 - F67, "Música em camadas", vem da seção 14.7 e pede o tema próprio da 14.6. A decisão que vale é usar músicas existentes na versão pessoal. Resolver na etapa 7 como a F67 será conferida.
 
-**Próximo passo:** a etapa 2, quando o Arthur pedir. O trabalho continua neste PC, com a RX 7600. A lista `audio_bruto/sons.txt` vai para o Git, e os áudios da pasta não.
+**Onde se trabalha:** o trabalho continua neste PC, com a RX 7600. A lista `audio_bruto/sons.txt` vai para o Git, e os áudios da pasta não.
 
 **Bom saber:**
 - `folha.py` grava duas folhas por vez. Cinco Godots juntas esgotaram a memória da placa de vídeo.

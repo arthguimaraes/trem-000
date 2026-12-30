@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from kit import COSTAS, FRENTE, Malha, em, exportar, perto, retangulo
+from kit import COSTAS, FRENTE, LONGE, Malha, em, exportar, perto, retangulo
 from padroes import CHANFRO_METAL as C, CHANFRO_MOVEL, JANELA, PAREDE_ESPESSURA as E
 
 LARGURA, ALTURA, _ = JANELA
@@ -20,8 +20,10 @@ def gerar(saida):
     baixo = -ALTURA / 2
     # Quem olha para fora apoia a mão na moldura, embaixo e do lado.
     mao = lambda p: 0.15 + 0.6 * perto(p, (0.20, 0, baixo), (0.30, 0.1, 0.07)) + 0.45 * perto(p, (LARGURA / 2, 0, -0.05), (0.07, 0.1, 0.16))
-    j.pilha(aba, [(0, 0), (0, 0.0040), (C, 0.0055), (0.0060, 0.0068), (0.0300, 0.0110), (0.0360, 0.0115), (0.0410, 0.0100), (0.0430, 0.0065), (0.0430, 0)],
-            "inox_escovado", anel=True, matriz=em(0, 0, 0, FRENTE), desgaste=mao)
+    # De longe, sai só a quina de fora, que pontilhava. A crista fica inteira: com menos faces, ela é que virava tracejado.
+    quina = [(0, 0.0040)] if LONGE else [(0, 0.0040), (C, 0.0055)]
+    j.pilha(aba, [(0, 0), *quina, (0.0060, 0.0068), (0.0300, 0.0110), (0.0360, 0.0115), (0.0410, 0.0100), (0.0430, 0.0065), (0.0430, 0)],
+            "inox_escovado", anel=True, matriz=em(0, 0, 0, FRENTE), desgaste=mao, enxugar=False)
     # Requadro pintado, inclinado para a luz entrar.
     j.pilha(vao, [(0.0005, 0.0010), (0.0065, 0.0010), (0.0170, VIDRO + 0.012), (0.0170, VIDRO + 0.002), (0.0005, VIDRO + 0.002)],
             "ferro_pintado", anel=True, matriz=em(0, 0, 0, FRENTE), desgaste=lambda p: 0.12 + 0.5 * perto(p, (0.2, -0.02, baixo), (0.3, 0.05, 0.05)))
@@ -55,7 +57,7 @@ def gerar(saida):
             j.rebite(em(x, E + 0.0040, z, COSTAS), seg=6)
 
     # Peitoril de madeira, raso, só para o cotovelo. A borda levantada segura um copo no balanço.
-    topo = baixo - ABA - 0.002
+    topo = baixo - ABA - (0 if LONGE else 0.002)  # de longe, a parede clara pontilhava nesta fresta
     cotovelo = lambda p: 0.12 + 0.78 * perto(p, (-0.17, -0.05, topo), (0.17, 0.05, 0.03))
     j.caixa((-0.44, -0.075, topo - 0.018), (0.44, 0.0, topo), "jacaranda_verniz", CHANFRO_MOVEL, seg=2, veio=0, divisoes=(12, 3, 1), desgaste=cotovelo)
     j.caixa((-0.44, -0.079, topo - 0.018), (0.44, -0.0745, topo + 0.005), "inox_escovado", C, veio=0, divisoes=(8, 1, 1), desgaste=cotovelo)
@@ -66,7 +68,7 @@ def gerar(saida):
 
     vidro = Malha("vidro", pai=j)
     vidro.pilha(vao_liso, [(0.0200, v - 0.004), (0.0200, v + 0.004)], "vidro", matriz=em(0, 0, 0, FRENTE), tinta=lambda p: 1.0)
-    exportar(saida, [j, vidro], (LARGURA + 2 * ABA, 0.1755, ALTURA + 2 * ABA + 0.077))
+    exportar(saida, [j] if LONGE else [j, vidro], (LARGURA + 2 * ABA, 0.1755, ALTURA + 2 * ABA + 0.077))
 
 
 if __name__ == "__main__":

@@ -64,7 +64,7 @@ def godot():
     certo, versao = rodar(GODOT, "--version")
     if not certo or not versao.startswith(VERSAO_GODOT):
         return f"O projeto usa a Godot {VERSAO_GODOT}. Resposta: {versao}"
-    for argumentos in (["--import"], ["--script", "res://ferramentas/verificar.gd"], ["--fixed-fps", "60", "--script", "res://ferramentas/verificar_louca.gd"]):
+    for argumentos in (["--import"], ["--script", "res://ferramentas/verificar.gd"], ["--fixed-fps", "60", "--script", "res://ferramentas/verificar_louca.gd"], ["--script", "res://ferramentas/verificar_reflexo.gd"]):
         certo, saida = rodar(GODOT, "--headless", "--path", JOGO, *argumentos)
         if not certo:
             return saida

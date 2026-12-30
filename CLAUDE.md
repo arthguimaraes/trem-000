@@ -21,7 +21,10 @@ Verificação passando, commit feito e `docs/progresso.md` atualizado com o que 
 - Folha de contato: `uv run --no-project python ferramentas/folha.py macaneta porta_interna`. Grava em `capturas/etapa1/`. As vistas de cada peça ficam em `jogo/ferramentas/folha.gd`.
 - Congelar modelos aprovados: `uv run --no-project python ferramentas/aprovar.py macaneta porta_interna`. Só o Arthur roda.
 - Gerar sons da louça: `uv run --no-project python ferramentas/gerar_sons.py`
-- Medir desempenho: `godot --path jogo --script res://ferramentas/desempenho.gd`. Anote em `docs/desempenho.md`.
+- Medir desempenho: `godot --path jogo --script res://ferramentas/desempenho.gd`. Anote em `docs/desempenho.md`. Com `-- metodos` compara os antisserrilhados; com `-- reflexo` mede o espelho.
+- Comparar antisserrilhados: `uv run --no-project --with numpy --with pillow python ferramentas/serrilhado.py`
+- Pontos nas bordas, antes e depois: `uv run --no-project --with numpy --with pillow python ferramentas/pontos.py PROJETO_ANTES`, com o caminho de uma cópia do projeto sem a mudança. Leva um minuto.
+- Modelos de longe: `gerar_modelos.py` também grava `<peça>_longe.glb` para as peças de `PECAS_LONGE`, em `arte/padroes.py`. A troca é a 1 m. Se a verificação disser que uma peça não troca, apague `jogo/.godot/imported/<peça>.glb-*` e importe de novo.
 - Esferas dos materiais: `godot --path jogo --script res://ferramentas/esferas.gd -- CAMINHO_COMPLETO.png`
 - O hook `Stop` roda a verificação ao encerrar. Versões e caminhos estão em `docs/ambiente.md`.
 

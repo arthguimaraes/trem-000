@@ -48,13 +48,15 @@ instance uniform float variacao : hint_range(0.0, 1.0), instance_index(2) = 0.0;
 instance uniform float energia : instance_index(3) = 0.0;
 
 void fragment() {
+	// Com MSAA, um pixel coberto só em parte lê o peso extrapolado para fora do triângulo.
+	vec4 peso = clamp(COLOR, 0.0, 1.0);
 	vec2 uv = UV / tamanho_textura + variacao * vec2(7.31, 3.17);
 
 	// A média do mapa vem do menor mipmap. Dividir por ela deixa a cor da paleta como média exata.
 	vec3 media = max(textureLod(mapa_cor, vec2(0.5), 20.0).rgb, vec3(0.001));
 	vec3 foto = texture(mapa_cor, uv).rgb / media;
 	foto = mix(vec3(dot(foto, vec3(0.3, 0.55, 0.15))), foto, matiz);
-	vec3 base = mix(cor_pintada, cor, step(0.5, COLOR.a)) * mix(vec3(1.0), foto, contraste_cor);
+	vec3 base = mix(cor_pintada, cor, step(0.5, peso.a)) * mix(vec3(1.0), foto, contraste_cor);
 	base *= 1.0 + (variacao - 0.5) * 0.12 * step(0.001, variacao);
 	float rug = rugosidade + (texture(mapa_rugosidade, uv).r - textureLod(mapa_rugosidade, vec2(0.5), 20.0).r) * variacao_rugosidade;
 
@@ -63,7 +65,7 @@ void fragment() {
 	rug += mancha * forca_manchas + risco * forca_riscos;
 
 	// O desgaste entra primeiro onde a superfície já é irregular, e não em degradê liso.
-	float contato = COLOR.r * desgaste_geral;
+	float contato = peso.r * desgaste_geral;
 	float gasto = smoothstep(0.25, 0.75, contato + (mancha - 0.25) * 0.5) * step(0.01, contato);
 	float lasca = texture(manchas, UV * vec2(1.0, desgaste_no_veio) / tamanho_manchas).r;
 	float exposto = smoothstep(limite_exposto - 0.04, limite_exposto + 0.04, contato + (lasca - 0.25) * 0.35 + (risco - 0.1) * 0.5 * desgaste_no_veio) * step(0.01, contato);
@@ -72,7 +74,7 @@ void fragment() {
 	base = mix(base, cor_exposta * mix(vec3(1.0), foto, contraste_cor * 0.6), exposto);
 	float metal = exposto > 0.5 ? metalico_exposto : metalico;
 
-	float fresta = 1.0 - smoothstep(0.15, 0.75, COLOR.g);
+	float fresta = 1.0 - smoothstep(0.15, 0.75, peso.g);
 	float sujo = fresta * sujeira * (0.6 + mancha);
 	base *= 1.0 - 0.7 * clamp(sujo, 0.0, 1.0);
 	rug = mix(rug, 0.8, clamp(sujo, 0.0, 1.0) * 0.6);
@@ -91,7 +93,7 @@ void fragment() {
 	// Um chanfro de 1 mm ocupa menos de um pixel: sem isto, o reflexo dele vira uma linha branca.
 	float dobra = clamp(length(fwidth(NORMAL)) * 3.0, 0.0, 1.0);
 	rug = max(rug, dobra * 0.6);
-	float aberto = smoothstep(0.1, 0.6, COLOR.g);
+	float aberto = smoothstep(0.1, 0.6, peso.g);
 
 	ALBEDO = base;
 	SPECULAR = 0.5 * aberto * (1.0 - 0.5 * verniz);
@@ -99,11 +101,11 @@ void fragment() {
 	ROUGHNESS = clamp(rug, 0.03, 1.0);
 	NORMAL_MAP = texture(mapa_normal, uv).rgb;
 	NORMAL_MAP_DEPTH = forca_normal * (1.0 - umidade * 0.7);
-	AO = mix(1.0, COLOR.g, 0.8) * (1.0 - 0.5 * canal);
+	AO = mix(1.0, peso.g, 0.8) * (1.0 - 0.5 * canal);
 	ANISOTROPY = anisotropia;
 	CLEARCOAT = verniz * aberto * (1.0 - dobra) * (1.0 - gasto * 0.85) * (1.0 - exposto);
 	CLEARCOAT_ROUGHNESS = clamp(verniz_rugosidade + mancha * forca_manchas + risco * forca_riscos + gasto * 0.3 + dobra * 0.6, 0.02, 1.0);
 	RIM = veludo;
 	RIM_TINT = 0.6;
-	EMISSION = cor_emissao * energia * COLOR.b;
+	EMISSION = cor_emissao * energia * peso.b;
 }

@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mathutils import Matrix
 
-from kit import COSTAS, FRENTE, Malha, circulo, em, exportar, perto, retangulo
+from kit import LONGE, COSTAS, FRENTE, Malha, circulo, em, exportar, perto, retangulo
 from padroes import CHANFRO_ESTRUTURA, CHANFRO_METAL, CHANFRO_MOVEL, PORTA_ALTURA, PORTA_LARGURA
 
 FOLGA, PISO = 0.003, 0.008
@@ -65,11 +65,13 @@ def folha():
         f.caixa((a[0], p0, a[1]), (b[0], p1, b[1]), madeira)
     f.sorte.setstate(guardado)
 
+    moldura = [(0, -0.002), (0, 0.0098), (0.0022, 0.0106), (0.0046, 0.0098), (0.0085, 0.0056), (0.0122, 0.0004), (0.0122, -0.002)]
+    if LONGE:  # uma face só, rente ao montante: o verniz acendia em pontos cada degrau de 2 a 4 mm
+        moldura = [(0, -0.002), (0, 0.0112), (0.0122, 0.0004), (0.0122, -0.002)]
     for giro, y in ((FRENTE, p0), (COSTAS, p1)):
         for z0, z1 in ((TRAVESSAS[0][1], TRAVESSAS[1][0]), (TRAVESSAS[1][1], TRAVESSAS[2][0])):
             f.pilha(retangulo(2 * dentro, z1 - z0, 0.0006, seg=1),
-                    [(0, -0.002), (0, 0.0098), (0.0022, 0.0106), (0.0046, 0.0098), (0.0085, 0.0056), (0.0122, 0.0004), (0.0122, -0.002)],
-                    madeira, anel=True, matriz=em(0, y, (z0 + z1) / 2, giro))
+                    moldura, madeira, anel=True, matriz=em(0, y, (z0 + z1) / 2, giro))
         f.pilha(retangulo(GRADE[0], GRADE[1], 0.006, seg=2),
                 [(0, -0.001), (0, 0.0022), (CHANFRO_METAL, 0.0032), (0.0135, 0.0032), (0.0145, 0.0022), (0.0145, -0.001)],
                 "inox_escovado", anel=True, matriz=em(0, y, GRADE[2], giro), desgaste=lambda p: 0.2)

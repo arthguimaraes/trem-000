@@ -8,6 +8,7 @@ O UV está em metros, para a textura ter sempre o tamanho real.
 """
 import math
 import random
+import sys
 from pathlib import Path
 
 import bmesh
@@ -21,6 +22,9 @@ FONTE = Path(__file__).resolve().parent.parent / "jogo" / "fontes" / "BarlowCond
 VERTICAL = Matrix.Identity(4)
 FRENTE = Matrix.Rotation(math.radians(90), 4, "X")  # +Z local vira -Y: sai da parede para quem olha
 COSTAS = Matrix.Rotation(math.radians(-90), 4, "X")
+# Nível de detalhe, em metros: `longe=0.0025` depois do `--`. Chanfro e friso menores que isto somem, porque vistos
+# de longe ocupam menos de um pixel e viram pontos claros (seção 7.10). Zero é o modelo aprovado, sem mudança.
+LONGE = next((float(a[6:]) for a in sys.argv if a.startswith("longe=")), 0.0)
 
 
 def em(x, y, z, giro=VERTICAL):
@@ -32,6 +36,27 @@ def perto(p, centro, raio):
     raio = raio if hasattr(raio, "__len__") else (raio,) * 3
     d = math.sqrt(sum(((a - b) / r) ** 2 for a, b, r in zip(p, centro, raio)))
     return max(0.0, 1.0 - d * d) if d < 1 else 0.0
+
+
+def enxuto(pontos, anel):
+    """Tira do perfil os pontos que mal saem da reta entre os vizinhos. Só age no nível de detalhe."""
+    if not LONGE:
+        return pontos
+
+    def reta(trecho):
+        a, b = Vector(trecho[0]), Vector(trecho[-1])
+        d = b - a
+        longe = [(abs((Vector(p) - a).cross(d)) / d.length if d.length else (Vector(p) - a).length) for p in trecho]
+        i = max(range(len(trecho)), key=longe.__getitem__)
+        return [trecho[0], trecho[-1]] if longe[i] < LONGE / 2 else reta(trecho[:i + 1])[:-1] + reta(trecho[i:])
+
+    pontos = list(pontos)
+    if not anel:
+        return reta(pontos)
+    # Corta o anel no ponto mais distante do primeiro. Um anel precisa de três pontos para ter volume.
+    i = max(range(len(pontos)), key=lambda i: math.dist(pontos[0], pontos[i]))
+    novo = reta(pontos[:i + 1])[:-1] + reta(pontos[i:] + pontos[:1])[:-1]
+    return novo if len(novo) > 2 else pontos
 
 
 def retangulo(largura, altura, raio, seg=5, lados=(1, 1)):
@@ -128,6 +153,17 @@ class Malha:
         a, b = Vector(minimo), Vector(maximo)
         for v in bm.verts:
             v.co = Vector(a[i] + (v.co[i] + 0.5) * (b[i] - a[i]) for i in range(3))
+        if LONGE:
+            chanfro, fio, seg = chanfro if chanfro >= LONGE else 0, 0, 1
+            fina, media, _ = sorted(range(3), key=lambda i: b[i] - a[i])
+            if b[fina] - a[fina] < LONGE and b[media] - a[media] < 0.04:
+                # Lâmina de grelha: afina até a borda, porque a face de 1 mm na ponta é que pontilha.
+                meio = (a + b) / 2
+                bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=meio, plane_no=[float(i == media) for i in range(3)])
+                for v in bm.verts:
+                    if abs(v.co[media] - meio[media]) > 1e-6:
+                        v.co[fina] = meio[fina]
+                bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
         if chanfro:
             chanfro = min(chanfro, 0.45 * min(b - a))
             finas = [e for e in bm.edges if junta and junta(e.verts[0].co, e.verts[1].co)]
@@ -146,9 +182,11 @@ class Malha:
             bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=ponto, plane_no=corte)
         self.juntar(bm, material, matriz, desgaste, 0.0, veio, False)
 
-    def pilha(self, contorno, perfil, material, *, anel=False, matriz=VERTICAL, desgaste=None, emissao=0.0, tinta=None, espelho=False):
+    def pilha(self, contorno, perfil, material, *, anel=False, matriz=VERTICAL, desgaste=None, emissao=0.0, tinta=None, espelho=False, enxugar=True):
         """Empilha contornos: `perfil` é uma lista de (recuo, altura). Com `anel`, o perfil fecha em si mesmo.
-        `espelho` faz a textura ir e voltar na volta do contorno: some a emenda em peça vista muito de perto."""
+        `espelho` faz a textura ir e voltar na volta do contorno: some a emenda em peça vista muito de perto.
+        `enxugar` falso guarda o perfil inteiro no nível de detalhe."""
+        perfil = enxuto(perfil, anel) if enxugar else perfil
         bm = bmesh.new()
         uv = bm.loops.layers.uv.new("UVMap")
         camadas = [[bm.verts.new((x, y, h)) for x, y in contorno(d)] for d, h in perfil]
@@ -218,6 +256,7 @@ class Malha:
 
     def perfil(self, contorno, x0, x1, material, matriz=VERTICAL, desgaste=None, veio=0, divisoes=1):
         """Estica pelo eixo X um contorno fechado de pontos (y, z), como uma barra laminada."""
+        contorno = enxuto(contorno, True)
         bm = bmesh.new()
         aneis = [[bm.verts.new((x0 + (x1 - x0) * i / divisoes, y, z)) for y, z in contorno] for i in range(divisoes + 1)]
         n = len(contorno)
@@ -313,6 +352,9 @@ class Malha:
 
     def parafuso(self, matriz, giro=None, seg=9, raio=0.0042, solto=False):
         """Parafuso de fenda do trem, cabeça oval embutida. Único: nenhum modelo faz outro."""
+        if LONGE:
+            self.sorte.uniform(0, math.pi)  # gasta o mesmo sorteio, para a madeira continuar com o mesmo veio
+            return self.pilha(circulo(raio, 8), [(0, -raio * 0.1), (raio * 0.28, raio * 0.36)], "inox_escovado", matriz=matriz, desgaste=lambda p: 0.25)
         bm = bmesh.new()
         alto = raio * 0.36
         cupula = ((raio, -raio * 0.1), (raio * 0.93, alto * 0.4), (raio * 0.75, alto * 0.76), (raio * 0.4, alto))
@@ -475,7 +517,7 @@ def exportar(saida, malhas, medida, limite=padroes.TRIANGULOS_OBJETO, encaixes=(
         _abertura(grupo)
     cantos = [v.co for m in malhas for v in m.bm.verts]
     real = [max(c[i] for c in cantos) - min(c[i] for c in cantos) for i in range(3)]
-    assert all(abs(r - e) < 0.001 for r, e in zip(real, medida)), f"medida {[round(r, 4) for r in real]}, esperada {medida}"
+    assert all(abs(r - e) < max(0.001, LONGE) for r, e in zip(real, medida)), f"medida {[round(r, 4) for r in real]}, esperada {medida}"
 
     selecionados, ativo = bpy.context.selected_objects, bpy.context.view_layer.objects.active
     for o in selecionados:
@@ -507,7 +549,7 @@ def exportar(saida, malhas, medida, limite=padroes.TRIANGULOS_OBJETO, encaixes=(
         o.parent, o.location = objetos[m.nome], Vector(posicao) - m.origem
         bpy.context.scene.collection.objects.link(o)
         o.select_set(True)
-    assert limite[0] <= triangulos <= limite[1], f"{triangulos} triângulos, limite {limite}"
+    assert LONGE or limite[0] <= triangulos <= limite[1], f"{triangulos} triângulos, limite {limite}"
     bpy.ops.export_scene.gltf(filepath=str(saida), export_format="GLB", use_selection=True, export_apply=True,
                               export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_animations=False)
     print(f"{saida}: {triangulos} triângulos, {[round(r, 3) for r in real]} m")

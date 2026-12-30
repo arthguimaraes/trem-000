@@ -32,8 +32,8 @@ func _tela(modo: String, nomes: Array[String]) -> SubViewport:
 	tela.size = TELA
 	tela.own_world_3d = true
 	tela.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	tela.msaa_3d = Viewport.MSAA_4X
 	root.add_child(tela)
+	Qualidade.igualar(tela, root)
 	var luz: Node3D = (load("res://cenas/luz_fixa.tscn") as PackedScene).instantiate()
 	luz.set("modo", modo)
 	tela.add_child(luz)

@@ -18,6 +18,11 @@ CHANFRO_METAL = 0.001
 CHANFRO_MOVEL = 0.002
 CHANFRO_ESTRUTURA = 0.004
 
+# Nível de detalhe (seção 7.10): o que é menor que isto some no modelo de longe, `<peça>_longe.glb`.
+# A troca acontece a 1 m, em jogo/scripts/nivel_detalhe.gd. Ali, 2,5 mm ocupam 2 pixels em 1080p.
+LONGE = 0.0025
+PECAS_LONGE = ("janela", "luminaria", "modulo_parede", "modulo_teto", "poltrona", "porta_interna")
+
 TEXTURA_CENARIO = 512  # px/m
 TEXTURA_PERTO = 1024
 

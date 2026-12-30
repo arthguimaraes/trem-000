@@ -98,6 +98,7 @@ const VISTAS: Dictionary = {
 
 
 func _initialize() -> void:
+	NivelDetalhe.ligado = false
 	var argumentos: PackedStringArray = OS.get_cmdline_user_args()
 	var saida: String = argumentos[0]
 	var nome: String = argumentos[1]
@@ -127,10 +128,8 @@ func _tela(nome: String, vista: Array, lado: int) -> SubViewport:
 	tela.size = Vector2i(lado, lado)
 	tela.own_world_3d = true
 	tela.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	tela.msaa_3d = Viewport.MSAA_4X
-	tela.scaling_3d_scale = 1.5
-	tela.positional_shadow_atlas_size = 4096
 	root.add_child(tela)
+	Qualidade.igualar(tela, root)
 	var luz: Node3D = (load("res://cenas/luz_fixa.tscn") as PackedScene).instantiate()
 	if vista.size() > 5:
 		luz.set("modo", vista[5])

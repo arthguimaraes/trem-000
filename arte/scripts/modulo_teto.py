@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from mathutils import Matrix, Vector
 
-from kit import Malha, em, exportar, retangulo
+from kit import LONGE, Malha, em, exportar, retangulo
 from padroes import CARRO, CHANFRO_METAL as C, CURVA_TETO as R, MODULO
 
 X, Y = MODULO / 2, CARRO[1] / 2
@@ -40,6 +40,9 @@ def gerar(saida):
         t.sorte.setstate(estado)
     t.caixa((-mx, -my, R + 0.022), (mx, my, R + GROSSO), ferro)  # fundo do duto
 
+    alto = [(Y + 0.004, 0.002), (Y - 0.0002, 0), (Y - 0.010, 0), (Y - 0.012, 0.004), (Y - 0.012, 0.014), (Y - 0.008, 0.020), (Y + 0.004, 0.022)]
+    if LONGE:  # sem o chanfro de baixo, que virava uma linha tracejada
+        alto = [(Y + 0.004, 0), (Y - 0.012, 0), (Y - 0.012, 0.017), (Y + 0.004, 0.022)]
     for lado in (1, -1):
         vira = lambda pts: [(lado * y, z) for y, z in pts]
         t.perfil(vira(faixa(0, -GROSSO)), -X, X, ferro, divisoes=12)
@@ -47,7 +50,7 @@ def gerar(saida):
         y = lado * ABA
         t.perfil([(y - 0.013, R + 0.002), (y - 0.013, R - 0.002), (y - 0.008, R - 0.006), (y + 0.008, R - 0.006), (y + 0.013, R - 0.002), (y + 0.013, R + 0.002)],
                  -X, X, inox, divisoes=2)
-        t.perfil(vira([(Y + 0.004, 0.002), (Y - 0.0002, 0), (Y - 0.010, 0), (Y - 0.012, 0.004), (Y - 0.012, 0.014), (Y - 0.008, 0.020), (Y + 0.004, 0.022)]), -X, X, inox, divisoes=2)
+        t.perfil(vira(alto), -X, X, inox, divisoes=2)
         for x in (-0.40, 0.0, 0.40):
             t.parafuso(em(x, y, R - 0.006, BAIXO))
         # Mata-junta em curva: continua a da parede e esconde o encontro dos módulos.

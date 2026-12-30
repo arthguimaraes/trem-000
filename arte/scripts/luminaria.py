@@ -6,9 +6,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import bmesh
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
-from kit import FRENTE, Malha, circulo, em, exportar, perto, retangulo
+from kit import FRENTE, LONGE, Malha, circulo, em, exportar, perto, retangulo
 from padroes import CHANFRO_METAL
 
 LARGURA, ALTURA, RAIO = 0.240, 0.130, 0.032
@@ -48,7 +48,8 @@ def vidro(aro):
     return v
 
 
-def gerar(saida):
+def gerar(saida, proposta=False):
+    """`proposta` traz a correção da emenda do aro, que espera a aprovação do Arthur. Sem ela, sai a peça aprovada."""
     base = Malha("base")
     caixa = retangulo(LARGURA, ALTURA, RAIO, seg=8)
     base.pilha(caixa, [(0, 0), (0, 0.0335), (0.0012, 0.0355), (0.0060, 0.0355), (0.0072, 0.0340), (0.0078, 0.0040), (0.02, 0.0035)],
@@ -58,7 +59,9 @@ def gerar(saida):
     refletor = Malha("refletor")
     refletor.pilha(caixa, [(0.0090, 0.0040), (0.0084, 0.0335), (0.0096, 0.0335), (0.0125, 0.0160), (0.0190, 0.0085), (0.0340, 0.0060)],
                "esmalte", matriz=em(0, 0, 0, FRENTE))
-    base.pilha(caixa, [(0.0010, 0.0350), (0.0004, 0.0368), (0.0010, 0.0386), (0.0060, 0.0386), (0.0060, 0.0350)],
+    # De longe, a borracha fica rente à caixa: a fresta de 1 mm em volta dela pontilhava.
+    base.pilha(caixa, [(0, 0.0345), (0, 0.0390), (0.0060, 0.0390), (0.0060, 0.0345)] if LONGE else
+               [(0.0010, 0.0350), (0.0004, 0.0368), (0.0010, 0.0386), (0.0060, 0.0386), (0.0060, 0.0350)],
                "borracha", anel=True, matriz=em(0, 0, 0, FRENTE))
     for x in (-0.082, 0.082):  # prendem a caixa na parede
         refletor.parafuso(em(x, -0.0060, 0, FRENTE), seg=16)
@@ -75,9 +78,16 @@ def gerar(saida):
     # Quem troca a lâmpada segura o aro por baixo, junto dos parafusos.
     dedos = lambda p: 0.18 + 0.6 * max(perto(p, (x, -0.046, -ALTURA / 2), (0.05, 0.03, 0.03)) for x in (-0.085, 0.085))
     aro.pilha(retangulo(LARGURA, ALTURA, RAIO, seg=10),
+              [(-0.0015, 0.0386), (-0.0015, 0.0440), (0.0025, 0.0483), (0.0120, 0.0483), (0.0160, 0.0440), (0.0160, 0.0386)] if LONGE else
               [(-0.0015, 0.0386), (-0.0015, 0.0430), (-0.0009, 0.0452), (0.0010, 0.0472), (0.0042, 0.0483), (0.0110, 0.0483),
                (0.0142, 0.0472), (0.0156, 0.0454), (0.0160, 0.0430), (0.0160, 0.0386)],
-              "cromo", anel=True, matriz=em(0, 0, 0, FRENTE), desgaste=dedos)
+              "cromo", anel=True, matriz=em(0, 0, 0, FRENTE), desgaste=dedos, espelho=proposta)
+    if proposta:
+        # Um risco comprido da textura atravessava o aro no começo da curva e parecia corte de solda.
+        # Neste ponto da textura, nenhum risco atravessa os quatro cantos.
+        for f in aro.bm.faces:
+            for lp in f.loops:
+                lp[aro.uv].uv += Vector((0.055, 0.020))
     aro.pilha(circulo(0.0042, 16), [(0.0006, 0), (0, 0.0006), (0, 0.0274), (0.0006, 0.0280)], "cromo", matriz=em(-0.0140, ey, ez, DEITADO))
     aro.caixa((-0.0130, ey - 0.007, ez - 0.006), (0.0130, ey - 0.001, ez + 0.0005), "cromo", CHANFRO_METAL, seg=1)
     for x, giro in ((-0.085, 0.25), (0.085, 1.35)):
@@ -94,8 +104,9 @@ def gerar(saida):
     lampada.pilha(circulo(0.0125, 24),
                   [(0.0045, 0), (0.0040, 0.0040), (0.0012, 0.0110), (0, 0.0170), (0, 0.0580), (0.0010, 0.0660), (0.0040, 0.0730), (0.0080, 0.0765), (0.0115, 0.0775)],
                   "esmalte", matriz=em(-0.0290, LAMPADA, 0, DEITADO), emissao=1.0)
-    exportar(saida, [base, refletor, aro, vidro(aro), lampada], (LARGURA + 0.003, 0.0607, ALTURA + 0.0092))
+    exportar(saida, [base, refletor, aro] + ([] if LONGE else [vidro(aro), lampada]), (LARGURA + 0.003, 0.0498 if LONGE else 0.0607, ALTURA + 0.0092))
 
 
 if __name__ == "__main__":
-    gerar(sys.argv[sys.argv.index("--") + 1])
+    saida, *resto = sys.argv[sys.argv.index("--") + 1:]
+    gerar(saida, "proposta" in resto)

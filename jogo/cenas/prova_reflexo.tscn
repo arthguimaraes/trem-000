@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://cenas/prova_encaixe.tscn" id="encaixe"]
+[ext_resource type="Script" path="res://scripts/espelho.gd" id="espelho"]
+[ext_resource type="Material" path="res://materiais/ferro_pintado.tres" id="pintura"]
+
+[sub_resource type="BoxMesh" id="tampo"]
+material = ExtResource("pintura")
+size = Vector3(0.04, 2, 0.76)
+
+[node name="ProvaReflexo" instance=ExtResource("encaixe")]
+
+[node name="Reflexo" parent="."]
+cull_mask = 524287
+
+[node name="Tampo" type="MeshInstance3D" parent="."]
+position = Vector3(1.85, 1, 0)
+mesh = SubResource("tampo")
+instance_shader_parameters/desgaste_geral = 0.0
+
+[node name="Espelho" type="SubViewport" parent="." node_paths=PackedStringArray("vidro", "so_na_replica", "so_no_reflexo")]
+script = ExtResource("espelho")
+vidro = NodePath("../ParedeA2/parede/encaixe_janela/Janela/moldura/vidro")
+so_na_replica = [NodePath("../Tampo")]
+so_no_reflexo = [NodePath("../Porta")]

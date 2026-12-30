@@ -10,14 +10,14 @@ const QUADROS: Dictionary = {
 
 
 func _initialize() -> void:
+	NivelDetalhe.ligado = false
 	var argumentos: PackedStringArray = OS.get_cmdline_user_args()
 	var nome: String = argumentos[1]
 	var tela: SubViewport = SubViewport.new()  # a janela do jogo não é quadrada
 	tela.size = Vector2i(900, 900)
-	tela.msaa_3d = Viewport.MSAA_4X
-	tela.positional_shadow_atlas_size = 4096
 	tela.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(tela)
+	Qualidade.igualar(tela, root)
 	root.add_child((load("res://cenas/luz_fixa.tscn") as PackedScene).instantiate())
 	_chao()
 	var camera: Camera3D = Camera3D.new()
