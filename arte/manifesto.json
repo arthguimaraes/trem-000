@@ -1,1 +1,163 @@
-[]
+[
+  {
+    "nome": "janela",
+    "medidas": [
+      0.976,
+      0.853,
+      0.175
+    ],
+    "triangulos": 7644,
+    "materiais": [
+      "borracha",
+      "ferro_pintado",
+      "inox_escovado",
+      "jacaranda_verniz",
+      "vidro"
+    ],
+    "sha256": "16bf9cb86a1e5c1064718082f6b7b26ae3d0e2f7e6877a555d81cd5e88fd564d"
+  },
+  {
+    "nome": "luminaria",
+    "medidas": [
+      0.243,
+      0.139,
+      0.061
+    ],
+    "triangulos": 7872,
+    "materiais": [
+      "borracha",
+      "cromo",
+      "esmalte",
+      "ferro_pintado",
+      "inox_escovado",
+      "vidro"
+    ],
+    "sha256": "d255587b217d12de25caae93695c0459b5409545a946516018e23f140651e196"
+  },
+  {
+    "nome": "macaneta",
+    "medidas": [
+      0.15,
+      0.2,
+      0.058
+    ],
+    "triangulos": 5148,
+    "materiais": [
+      "cromo",
+      "inox_escovado"
+    ],
+    "sha256": "4c8ea6a8cac77edddde8497a44db89cbc997b1599bc17de730cd09882a9fa3b3"
+  },
+  {
+    "nome": "modulo_parede",
+    "medidas": [
+      1.265,
+      2.1,
+      0.118
+    ],
+    "triangulos": 4502,
+    "materiais": [
+      "ferro_pintado",
+      "inox_escovado",
+      "jacaranda_verniz",
+      "laminado"
+    ],
+    "sha256": "b4ef98fb453e7cec2e3997635a660f89f9ed91b334c0d8cbfc982f3f1f5aaf7c"
+  },
+  {
+    "nome": "modulo_teto",
+    "medidas": [
+      1.265,
+      0.28,
+      2.86
+    ],
+    "triangulos": 4892,
+    "materiais": [
+      "ferro_pintado",
+      "inox_escovado"
+    ],
+    "sha256": "cbec9d0814a5ac8c15f276cc8fd84f6cd2f305f3c6d276322d5a21464e597c2c"
+  },
+  {
+    "nome": "parafuso",
+    "medidas": [
+      0.008,
+      0.027,
+      0.008
+    ],
+    "triangulos": 4044,
+    "materiais": [
+      "inox_escovado"
+    ],
+    "sha256": "dfab18a89e4a35675370d28f7d11ef53719cadde2aa16a5e5bba7eb6153ca1a5"
+  },
+  {
+    "nome": "pires",
+    "medidas": [
+      0.15,
+      0.019,
+      0.15
+    ],
+    "triangulos": 4316,
+    "materiais": [
+      "esmalte"
+    ],
+    "sha256": "814d804ccb8a45c2921b7bdc21ce80e7efe69e56b433c4510ba94c7cdaa597c1"
+  },
+  {
+    "nome": "placa",
+    "medidas": [
+      0.36,
+      0.18,
+      0.006
+    ],
+    "triangulos": 7709,
+    "materiais": [
+      "esmalte",
+      "inox_escovado"
+    ],
+    "sha256": "f0ff1ee3f831ace6735f81cc3c5ed8965ad6a14651b51a8343c81bc4aa4cbbcf"
+  },
+  {
+    "nome": "porta_interna",
+    "medidas": [
+      0.746,
+      2.006,
+      0.093
+    ],
+    "triangulos": 7980,
+    "materiais": [
+      "borracha",
+      "cromo",
+      "inox_escovado",
+      "jacaranda_verniz"
+    ],
+    "sha256": "947d6ec6d81ef0a9f2cf25ec70b3dbe194521a6d909e7b27883f6435fd33a08d"
+  },
+  {
+    "nome": "rebite",
+    "medidas": [
+      0.008,
+      0.008,
+      0.008
+    ],
+    "triangulos": 1116,
+    "materiais": [
+      "inox_escovado"
+    ],
+    "sha256": "45dd8b2734c2877a232aa442c365747b7976cc679c7e481230a012e4490c2a71"
+  },
+  {
+    "nome": "xicara",
+    "medidas": [
+      0.109,
+      0.062,
+      0.084
+    ],
+    "triangulos": 7968,
+    "materiais": [
+      "esmalte"
+    ],
+    "sha256": "fd12adaf63e88fe41c89531fb228f6afffe8b4e3c5da03ea39507d0be67a5b78"
+  }
+]
