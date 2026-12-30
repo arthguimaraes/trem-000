@@ -4,7 +4,13 @@ Decisões do Arthur que mudam ou completam a especificação. A mais nova vale s
 
 ## 2026-12-30: a placa de referência é a RTX 4060 Ti do PC de casa
 
-- O trabalho continua nesse PC. O desempenho é medido lá, e só essas medidas valem para as metas das seções 7.9 e 11.10.
+- O trabalho continua por enquanto no PC com a RX 7600, que substituiu a RTX 3060 Ti. As metas das seções 7.9 e 11.10 não mudam, e a medição é repetida depois na RTX 4060 Ti.
+- Desempenho e otimização não são o foco agora. Ficam para depois.
+
+## 2026-12-30: fechamento da etapa 1
+
+- O Arthur aprovou o estilo e, depois, congelou pessoalmente as doze peças, com a poltrona na versão final.
+- Ele pediu três agentes no fechamento: `artista-tecnico`, `revisor` e `produtor`. O `diretor-de-arte` já tinha avaliado as peças durante a etapa. O defeito que ele barrou na poltrona foi corrigido, e quem aprovou a versão final foi o Arthur.
 
 ## 2026-12-30: música, com a especificação nova
 

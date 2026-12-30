@@ -5,7 +5,7 @@ Conferido em 30 de dezembro de 2026.
 | Item | Versão | Caminho |
 |---|---|---|
 | Windows | 11 Pro 10.0.26200 | |
-| Placa de vídeo | GeForce RTX 3060 Ti, 8 GB, driver 621.47 | |
+| Placa de vídeo | Radeon RX 7600, 8 GB, Adrenalin 26.12.1 (driver 32.0.32031.5009) | |
 | Godot, sem .NET | 4.8.stable.official.6b1d9928d | `%LOCALAPPDATA%\Microsoft\WinGet\Links\godot.exe` |
 | Blender | 5.3.1 | `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` |
 | Conector do Blender Lab, servidor | 1.0.2 | `%USERPROFILE%\.local\bin\blender-mcp.exe` |
@@ -15,8 +15,9 @@ Conferido em 30 de dezembro de 2026.
 | Git | 2.56.1 | `C:\Program Files\Git\cmd\git.exe` |
 | Claude Code | 2.1.357 | `%USERPROFILE%\.local\bin\claude.exe` |
 
-- A tabela descreve o PC usado até o fim da etapa 1. A placa de referência é a RTX 4060 Ti do PC de casa do Arthur, onde o trabalho continua. O desempenho é medido só lá.
-- Na primeira sessão no PC de casa, confira a placa com `nvidia-smi` e as versões e caminhos desta tabela, e atualize o que mudar.
+- A tabela descreve o PC em uso, com processador Ryzen 5 3500X, 24 GB de memória e tela de 1920 × 1080 a 60 Hz. A RX 7600 entrou em 30/12/2026, no lugar da RTX 3060 Ti. A Godot a usa com Vulkan 1.4.367.
+- A placa de referência continua a RTX 4060 Ti, do PC de casa do Arthur. As metas são as mesmas nas duas. O desempenho é medido aqui e depois repetido lá: veja `docs/desempenho.md`.
+- Ao mudar de PC, confira a placa, as versões e os caminhos desta tabela.
 - A verificação falha se a Godot não for a 4.8 estável.
 - O caminho do Blender está em `ferramentas/programas.py`. Se o Blender for atualizado, mude ali e aqui.
 - O `.glb` gerado muda de uma versão do Blender para outra. Depois de atualizar, rode `gerar_modelos.py` e confira os modelos.

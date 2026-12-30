@@ -1,0 +1,36 @@
+﻿TREM 000 - SONS
+Guardar cada arquivo na subpasta do tipo, sem mudar o nome original.
+CC0 = livre. CC BY = dar crédito. CC BY-NC = dar crédito e não usar em versão paga.
+
+
+TRILHO, trem por dentro (pasta trilho)
+   inside an old moving train, de jgrzinich | CC BY-NC 4.0
+   https://freesound.org/s/397369
+   reserva: Train coach sounds 3, de ERH | CC BY 4.0
+   https://freesound.org/s/56928
+
+RANGIDO DE MADEIRA (pasta rangido)
+   Wood_Creak_03, de dheming | CC BY 4.0
+   https://freesound.org/s/177778
+   R28-03-Large Wood Ship Creaking, de craigsmith | CC0
+   https://freesound.org/people/craigsmith/sounds/483355/
+
+RANGIDO DE METAL e batidas do descarrilamento (pasta rangido)
+   slow_train, de tim.kahn | CC BY 4.0
+   https://freesound.org/s/75303
+   raspados: 5:15 e 20:42 | batidas: 2:34, 5:59, 8:27 e 18:02
+
+CHUVA (pasta chuva) - candidatos, falta escolher
+   170723_CarInt_Rain_R, de blaukreuz | CC0
+   https://freesound.org/s/398844
+   Heavy Rain in the Night on Roof and Window, de Erbsland-Music | CC BY 4.0
+   https://freesound.org/s/184627
+
+
+FALTA PROCURAR
+
+- Mar e vento (pasta exterior)
+- Plataforma entre os vagões (pasta exterior)
+- Trem sobre a ponte (pasta trilho)
+- Freada (pasta freada)
+- Telégrafo, vapor, portas e louça (pasta objetos)

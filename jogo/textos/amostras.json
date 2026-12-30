@@ -30,5 +30,21 @@
     "id": "frank_freio",
     "personagem": "frank",
     "texto": "Eu freei. Escreve isso aí."
+  },
+  {
+    "id": "frank_dormiu",
+    "personagem": "frank",
+    "texto": "Eu dormi."
+  },
+  {
+    "id": "ana_lembra",
+    "personagem": "ana",
+    "texto": "O senhor já me perguntou isso. Ontem, eu acho. Ou hoje.",
+    "excecao": "Ana lembra aos pedaços"
+  },
+  {
+    "id": "arthur_assinou",
+    "personagem": "arthur",
+    "texto": "Assinei. Disseram que Frank já estava morto e que não fazia diferença."
   }
 ]

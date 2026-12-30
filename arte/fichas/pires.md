@@ -11,5 +11,6 @@ Script: `arte/scripts/pires.py`. Cena com física: `jogo/pecas/pires.tscn`.
 
 **Referências:**
 - Louça da ferrovia neozelandesa: https://commons.wikimedia.org/wiki/File:New_Zealand_Pottery_(AM_6090).jpg. Xícara grossa com a sigla N.Z.R.
-- Xícara de 1961, The Henry Ford: https://www.thehenryford.org/collections/explore/artifact/364354. Borda verde. Li só a descrição do museu, sem ver a foto.
-- Pires da London Midland & Scottish: https://collection.sciencemuseumgroup.org.uk/objects/co216724/ceramic-saucer-london-midland-scottish-railway-dining-cars. Louça de carro-restaurante. Li só a descrição.
+- Xícara de 1961, The Henry Ford: https://www.thehenryford.org/collections/explore/artifact/364354. Parede grossa, faixa verde na borda, asa em anel e rebaixo no pires, como na nossa. Foto vista em 30/12/2026.
+- Pires da London Midland & Scottish: https://collection.sciencemuseumgroup.org.uk/objects/co216724/ceramic-saucer-london-midland-scottish-railway-dining-cars. Louça de carro-restaurante de 1937, com 144 mm de diâmetro e 23 mm de altura. A página não traz foto.
+- Mesa de carro-restaurante da B&O: https://commons.wikimedia.org/wiki/File:B%26O_dining_car_salad.jpg. Pratinhos com faixa escura na borda. Foto vista em 30/12/2026.

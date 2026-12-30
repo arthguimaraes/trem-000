@@ -9,6 +9,8 @@ Script: `arte/scripts/parafuso.py`. Origem na face onde ele aperta.
 
 **Medidas:** cabeça de 8,4 mm, haste de 4,2 mm, 25 mm de comprimento, rosca com passo de 1 mm. Nas peças montadas entra só a cabeça, por `Malha.parafuso()` em `arte/kit.py`, que sorteia o giro da fenda.
 
+**Tamanhos montados:** a mesma forma, por `kit.py`, com cabeça de 8,4 mm no padrão, 7,2 mm no friso da poltrona e 6,8 mm na testa e na contratesta da porta.
+
 **Referências:**
 - Placa da Budd presa em madeira: https://commons.wikimedia.org/wiki/File:BUDD_Plate_(1).jpg. Quatro parafusos, cada fenda parada em um ângulo.
 - Janela de trem com moldura aparafusada: https://commons.wikimedia.org/wiki/File:Reflection-in-train-window-2.jpg. Parafusos a espaços regulares em volta do canto redondo.

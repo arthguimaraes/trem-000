@@ -11,5 +11,6 @@ Script: `arte/scripts/xicara.py`. Cena com física: `jogo/pecas/xicara.tscn`. Mo
 
 **Referências:**
 - Louça da ferrovia neozelandesa: https://commons.wikimedia.org/wiki/File:New_Zealand_Pottery_(AM_6090).jpg. Xícara grossa com a sigla N.Z.R.
-- Xícara de 1961, The Henry Ford: https://www.thehenryford.org/collections/explore/artifact/364354. Borda verde. Li só a descrição do museu, sem ver a foto.
-- Pires da London Midland & Scottish: https://collection.sciencemuseumgroup.org.uk/objects/co216724/ceramic-saucer-london-midland-scottish-railway-dining-cars. Louça de carro-restaurante. Li só a descrição.
+- Xícara de 1961, The Henry Ford: https://www.thehenryford.org/collections/explore/artifact/364354. Parede grossa, faixa verde na borda, asa em anel e rebaixo no pires, como na nossa. Foto vista em 30/12/2026.
+- Pires da London Midland & Scottish: https://collection.sciencemuseumgroup.org.uk/objects/co216724/ceramic-saucer-london-midland-scottish-railway-dining-cars. Louça de carro-restaurante. Li só a descrição. A página não traz foto.
+- Louça de um vagão-salão, no museu ferroviário de Golra Sharif: https://commons.wikimedia.org/wiki/File:Lord_mount_baten_railway_saloon_crockery_-_exhibit_at_Golra_Sharif_Railway_Museum.jpg. Xícaras brancas com faixa verde e emblema, cada uma no seu pires. Foto vista em 30/12/2026.

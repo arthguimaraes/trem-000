@@ -11,5 +11,5 @@ Script: `arte/scripts/pires_quebrado.py`. Troca a peça inteira na hora da quebr
 
 **Referências:**
 - Louça da ferrovia neozelandesa: https://commons.wikimedia.org/wiki/File:New_Zealand_Pottery_(AM_6090).jpg. Xícara grossa com a sigla N.Z.R.
-- Xícara de 1961, The Henry Ford: https://www.thehenryford.org/collections/explore/artifact/364354. Borda verde. Li só a descrição do museu, sem ver a foto.
+- Xícara de 1961, The Henry Ford: https://www.thehenryford.org/collections/explore/artifact/364354. Borda verde. Foto vista em 30/12/2026.
 - Pires da London Midland & Scottish: https://collection.sciencemuseumgroup.org.uk/objects/co216724/ceramic-saucer-london-midland-scottish-railway-dining-cars. Louça de carro-restaurante. Li só a descrição.
