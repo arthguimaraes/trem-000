@@ -7,6 +7,8 @@ Script: `arte/scripts/placa.py`. Origem no meio, na face da parede.
 3. **Quem gastou?** A bagagem lasca o canto de baixo, à direita. O aperto dos parafusos trincou o esmalte em volta dos furos.
 4. **E se eu remover?** A porta da plataforma perde o aviso, e o jogador perde uma regra que alguém pode ter desobedecido.
 
+**Texto:** em inglês, como todo impresso da Gray Coast Railway. Proíbe o passageiro de ficar na plataforma com o trem em movimento.
+
 **Medidas:** 360 × 180 mm. Letra Barlow Condensed SemiBold em relevo de 0,3 mm. O texto fica em `LINHAS`, no script: outra placa só troca essas linhas.
 
 **Referências:**

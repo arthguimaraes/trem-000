@@ -18,13 +18,30 @@ noise = SubResource("ruido")
 seamless = true
 noise = SubResource("ruido")
 
+[sub_resource type="FastNoiseLite" id="celulas"]
+noise_type = 2
+seed = 5
+frequency = 0.05
+fractal_type = 0
+cellular_jitter = 1.0
+cellular_return_type = 1
+
+[sub_resource type="Gradient" id="rampa"]
+offsets = PackedFloat32Array(0.1, 0.2)
+colors = PackedColorArray(0.55, 0.5, 0.42, 1, 1, 1, 1, 1)
+
+[sub_resource type="NoiseTexture2D" id="pontinhos"]
+seamless = true
+color_ramp = SubResource("rampa")
+noise = SubResource("celulas")
+
 [resource]
 resource_name = "laminado"
 shader = ExtResource("shader")
 shader_parameter/cor = Color(0.85098, 0.803922, 0.690196, 1)
 shader_parameter/cor_exposta = Color(0.701961, 0.635294, 0.513725, 1)
 shader_parameter/forca_manchas = 0.16
-shader_parameter/forca_normal = 0.05
+shader_parameter/forca_normal = 0.0
 shader_parameter/forca_riscos = 0.25
 shader_parameter/limite_exposto = 0.95
 shader_parameter/manchas = ExtResource("manchas")
@@ -32,8 +49,10 @@ shader_parameter/mapa_normal = SubResource("relevo")
 shader_parameter/mapa_rugosidade = SubResource("brilho")
 shader_parameter/metalico = 0.0
 shader_parameter/riscos = ExtResource("riscos")
-shader_parameter/rugosidade = 0.36
+shader_parameter/rugosidade = 0.4
 shader_parameter/rugosidade_gasta = 0.55
 shader_parameter/sujeira = 0.5
 shader_parameter/tamanho_textura = 0.05
 shader_parameter/variacao_rugosidade = 0.12
+shader_parameter/contraste_cor = 0.4
+shader_parameter/mapa_cor = SubResource("pontinhos")

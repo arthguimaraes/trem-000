@@ -4,21 +4,45 @@
 
 [node name="Luminaria" instance=ExtResource("1")]
 
+[node name="base" parent="."]
+layers = 4
+
+[node name="refletor" parent="."]
+layers = 2
+
+[node name="aro" parent="."]
+layers = 4
+
 [node name="vidro" parent="aro"]
+layers = 2
 cast_shadow = 0
-instance_shader_parameters/energia = 3.0
+instance_shader_parameters/energia = 5.0
 
 [node name="lampada" parent="."]
+layers = 2
 cast_shadow = 0
 instance_shader_parameters/energia = 7.0
 
-[node name="Luz" type="OmniLight3D" parent="."]
+[node name="Luz" type="Node3D" parent="."]
+
+[node name="Dentro" type="OmniLight3D" parent="Luz"]
 position = Vector3(0.01, 0, 0.025)
 light_color = Color(1, 0.66, 0.34, 1)
-light_energy = 0.3
+light_energy = 0.55
 light_specular = 0.0
-light_size = 0.02
+light_cull_mask = 2
+omni_range = 0.2
+omni_attenuation = 0.4
+
+[node name="Sala" type="OmniLight3D" parent="Luz"]
+position = Vector3(0.01, 0, 0.13)
+light_color = Color(1, 0.66, 0.34, 1)
+light_energy = 0.5
+light_specular = 0.5
+light_size = 0.05
+light_cull_mask = 4294967293
 shadow_enabled = true
 shadow_bias = 0.01
+shadow_caster_mask = 4294967289
 omni_range = 4.0
-omni_attenuation = 0.4
+omni_attenuation = 0.8

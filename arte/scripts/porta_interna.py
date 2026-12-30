@@ -19,7 +19,7 @@ PERFIL = 0.045  # face do batente
 VAO = X1 + FOLGA
 MONTANTE = 0.095
 TRAVESSAS = ((Z0, Z0 + 0.20), (0.930, 1.070), (Z1 - 0.095, Z1))
-EIXO = (-X1 - FOLGA / 2, FRENTE_Y - 0.0045)
+EIXO = (-X1 - FOLGA / 2, FRENTE_Y - 0.0085)
 MACANETA = (X1 - MONTANTE / 2, 1.02)
 GRADE = (0.36, 0.14, 0.40)  # largura, altura e centro do respiro
 FURO = (0.985, 1.045, 0.008)  # encaixe do trinco no batente
@@ -44,7 +44,7 @@ def folha():
     for lado in (-1, 1):
         a, b = sorted((lado * X1, lado * (X1 - MONTANTE)))
         dentro = lado * (X1 - MONTANTE)
-        f.caixa((a, y0, Z0), (b, y1, Z1), madeira, CHANFRO_MOVEL, desgaste=pes, divisoes=(2, 1, 14 if lado > 0 else 1),
+        f.caixa((a, y0, Z0), (b, y1, Z1), madeira, CHANFRO_MOVEL, desgaste=pes, divisoes=(2, 1, 7 if lado > 0 else 1),
                 junta=lambda p, q, d=dentro: igual(p, q, 0, d))
     dentro = X1 - MONTANTE
     for z0, z1 in TRAVESSAS:
@@ -68,9 +68,9 @@ def folha():
     for giro, y in ((FRENTE, p0), (COSTAS, p1)):
         for z0, z1 in ((TRAVESSAS[0][1], TRAVESSAS[1][0]), (TRAVESSAS[1][1], TRAVESSAS[2][0])):
             f.pilha(retangulo(2 * dentro, z1 - z0, 0.0006, seg=1),
-                    [(0, -0.002), (0, 0.0098), (0.0022, 0.0106), (0.0046, 0.0098), (0.0078, 0.0066), (0.0100, 0.0026), (0.0122, 0.0004), (0.0122, -0.002)],
+                    [(0, -0.002), (0, 0.0098), (0.0022, 0.0106), (0.0046, 0.0098), (0.0085, 0.0056), (0.0122, 0.0004), (0.0122, -0.002)],
                     madeira, anel=True, matriz=em(0, y, (z0 + z1) / 2, giro))
-        f.pilha(retangulo(GRADE[0], GRADE[1], 0.006, seg=3),
+        f.pilha(retangulo(GRADE[0], GRADE[1], 0.006, seg=2),
                 [(0, -0.001), (0, 0.0022), (CHANFRO_METAL, 0.0032), (0.0135, 0.0032), (0.0145, 0.0022), (0.0145, -0.001)],
                 "inox_escovado", anel=True, matriz=em(0, y, GRADE[2], giro), desgaste=lambda p: 0.2)
         fora = -1 if giro is FRENTE else 1
@@ -90,7 +90,7 @@ def folha():
     n = 5
     for i in range(n):
         z = gz0 + (gz1 - gz0) * (i + 0.5) / n
-        f.caixa((-gx - 0.003, -0.0135, -0.0007), (gx + 0.003, 0.0135, 0.0007), "inox_escovado", veio=0,
+        f.caixa((-gx - 0.003, -0.0135, -0.0007), (gx + 0.003, 0.0135, 0.0007), "inox_escovado", veio=0, fio=0,
                 matriz=em(0, (p0 + p1) / 2, z, Matrix.Rotation(math.radians(38), 4, "X")))
 
     # Testa da fechadura e trinco, na espessura da folha.
@@ -117,7 +117,7 @@ def batente():
     for a, c in (((VAO, FRENTE_Y, 0), (fora, FUNDO_Y, z0)), ((VAO, FRENTE_Y, z1), (fora, FUNDO_Y, topo)),
                  ((VAO, FRENTE_Y, z0), (fora, ym - meio, z1)), ((VAO, ym + meio, z0), (fora, FUNDO_Y, z1))):
         estado = b.sorte.getstate()
-        b.caixa(a, c, inox, CHANFRO_ESTRUTURA, seg=2, junta=corte, fio=0, desgaste=toque, divisoes=(1, 1, 5 if c[2] - a[2] > 0.5 else 1))
+        b.caixa(a, c, inox, CHANFRO_ESTRUTURA, seg=2, junta=corte, fio=0, desgaste=toque, divisoes=(1, 1, 3 if c[2] - a[2] > 0.5 else 1))
         b.sorte.setstate(estado)
     b.caixa((VAO + 0.014, ym - meio, z0), (fora - 0.004, ym + meio, z1), inox)
     b.caixa((-fora, FRENTE_Y, topo), (fora, FUNDO_Y, topo + PERFIL), inox, CHANFRO_ESTRUTURA, seg=2, veio=0, junta=lambda p, q: igual(p, q, 2, topo))
@@ -144,7 +144,7 @@ def batente():
     b.caixa((-VAO, FRENTE_Y, 0), (VAO, FUNDO_Y, 0.004), inox, CHANFRO_METAL, veio=0, divisoes=(6, 1, 1), desgaste=pisado)
     for i in range(5):
         y = -0.024 + 0.012 * i
-        b.caixa((-VAO + 0.05, y - 0.0018, 0.0035), (VAO - 0.05, y + 0.0018, 0.0050), inox, 0.0006, veio=0, divisoes=(2, 1, 1), desgaste=pisado)
+        b.caixa((-VAO + 0.05, y - 0.0018, 0.0035), (VAO - 0.05, y + 0.0018, 0.0050), inox, veio=0, fio=0, desgaste=pisado)
     for x in (-VAO + 0.025, VAO - 0.025):
         b.parafuso(em(x, 0.012, 0.004))
 
@@ -162,19 +162,22 @@ def dobradicas(b, f):
     for z in (0.27, 0.98, 1.69):
         for dono, sx in ((b, -1), (f, 1)):
             xs = sorted((ex + sx * 0.0012, ex + sx * 0.0310))
-            dono.caixa((xs[0], FRENTE_Y - 0.0022, z - 0.05), (xs[1], FRENTE_Y + 0.0002, z + 0.05), "cromo", CHANFRO_METAL, desgaste=lambda p: 0.3)
-            for dz in (-0.032, 0.032):
-                dono.parafuso(em(ex + sx * 0.020, FRENTE_Y - 0.0022, z + dz, FRENTE))
-        for dono, z0, z1 in ((b, -0.05, -0.0175), (f, -0.0170, 0.0170), (b, 0.0175, 0.05)):
+            dono.caixa((xs[0], FRENTE_Y - 0.0035, z - 0.055), (xs[1], FRENTE_Y + 0.0002, z + 0.055), "cromo", CHANFRO_METAL, desgaste=lambda p: 0.3)
+            for dz in (-0.036, 0.036):
+                dono.parafuso(em(ex + sx * 0.0215, FRENTE_Y - 0.0035, z + dz, FRENTE), seg=12)
+        for dono, z0, z1 in ((b, -0.055, -0.0195), (f, -0.0185, 0.0185), (b, 0.0195, 0.055)):
             h = z1 - z0
-            dono.pilha(circulo(0.0055, 12), [(0.0007, 0), (0, 0.0007), (0, h - 0.0007), (0.0007, h)], "cromo",
+            dono.pilha(circulo(0.0085, 14), [(0.0012, 0), (0, 0.0012), (0, h - 0.0012), (0.0012, h)], "cromo",
                        matriz=em(ex, ey, z + z0), desgaste=lambda p: 0.35)
+        # Pino que atravessa os gomos: aparece nas juntas e termina em botão nas duas pontas.
+        b.pilha(circulo(0.0085, 14), [(0.0035, -0.0620), (0.0014, -0.0597), (0.0036, -0.0560), (0.0036, 0.0560), (0.0014, 0.0597), (0.0035, 0.0620)], "cromo",
+                matriz=em(ex, ey, z), desgaste=lambda p: 0.35)
 
 
 def gerar(saida):
     b, f = batente(), folha()
     dobradicas(b, f)
-    exportar(saida, [b, f], (2 * (VAO + PERFIL), 0.0865, Z1 + FOLGA + PERFIL),
+    exportar(saida, [b, f], (2 * (VAO + PERFIL), 0.0935, Z1 + FOLGA + PERFIL),
              encaixes=[("encaixe_cabine", f, (MACANETA[0], FOLHA_Y[0], MACANETA[1])), ("encaixe_corredor", f, (MACANETA[0], FOLHA_Y[1], MACANETA[1]))])
 
 

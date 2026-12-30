@@ -21,7 +21,7 @@ def main():
     if not certo:
         print(f"A importação falhou.\n{texto}")
         return 1
-    with ThreadPoolExecutor(3) as grupo:
+    with ThreadPoolExecutor(2) as grupo:
         return 0 if all(list(grupo.map(folha, sys.argv[1:]))) else 1
 
 

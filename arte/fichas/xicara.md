@@ -7,7 +7,7 @@ Script: `arte/scripts/xicara.py`. Cena com física: `jogo/pecas/xicara.tscn`. Mo
 3. **Quem gastou?** A colher risca o fundo, a boca perde o brilho do lado em que se bebe, e o pé fica fosco de tanto raspar.
 4. **E se eu remover?** O carro-restaurante perde o sinal de que havia alguém ali, e o jogador perde um objeto que se pega, derruba e quebra.
 
-**Medidas:** boca de 84 mm, 62 mm de altura, 109 mm com a asa e 138 g. Sigla C.F.M., da Companhia Férrea Meridional. Quebra quando perde mais de 2,8 m/s na batida, uma queda de uns 40 cm.
+**Medidas:** boca de 84 mm, 62 mm de altura, 109 mm com a asa e 138 g. Nome Gray Coast Railway em duas linhas. Quebra quando perde mais de 2,8 m/s na batida, uma queda de uns 40 cm.
 
 **Referências:**
 - Louça da ferrovia neozelandesa: https://commons.wikimedia.org/wiki/File:New_Zealand_Pottery_(AM_6090).jpg. Xícara grossa com a sigla N.Z.R.

@@ -1,0 +1,6 @@
+# Os arquivos de áudio ficam só no computador, fora do GitHub
+*.mp3
+*.flac
+*.wav
+*.ogg
+*.m4a

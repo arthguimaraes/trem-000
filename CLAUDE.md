@@ -35,6 +35,8 @@ Verificação passando, commit feito e `docs/progresso.md` atualizado com o que 
 - Seja ambicioso no acabamento do que está na especificação. Não acrescente sistemas que não estão nela.
 - Ideia nova, do Arthur ou sua, vai para `docs/ideias.md`. Ela só entra na especificação no fim de uma etapa, com a decisão dele. Pedido direto do Arthur para mudar algo agora vale na hora.
 - A partir da etapa 2, toda etapa termina com uma versão jogável: exporte o `.exe` para `build/etapa-N/`, abra para conferir que funciona e crie a tag `etapa-N` no Git. Não apague as versões anteriores.
+- Ao fim de cada etapa, grave em `capturas/etapaN/` as imagens finais, com nomes claros. Para movimento, deformação ou quebra, grave de 8 a 12 quadros em ordem. Inclua uma imagem com a peça nova ao lado de duas aprovadas.
+- Decisão do Arthur que muda a especificação fica em `docs/decisoes.md`. Leia antes de seguir a especificação.
 
 ## Cuidados
 - `--headless` na Godot não desenha. Captura de tela e desempenho precisam de janela.

@@ -16,15 +16,16 @@ const VISTAS: Dictionary = {
 		["detalhe a 25 cm", Vector3(-0.035, -0.005, 0.03), Vector2(24, 30), 0.27, {}],
 	]},
 	"porta_interna": {"vistas": [
-		["frente", Vector3(0, 1.0, 0), Vector2(0, 0), 4.7, {}],
+		["verniz contra a luz", Vector3(0, 1.0, 0), Vector2(22, 10), 4.7, {}],
 		["três quartos, folha a 35°", Vector3(0, 1.0, 0.1), Vector2(-30, 8), 4.9, {"folha": Vector3(0, -35, 0)}],
-		["lado do corredor", Vector3(0, 1.0, 0), Vector2(-155, 6), 4.7, {}],
+		["dobradiça a 40 cm", Vector3(-0.32, 0.98, -0.04), Vector2(30, 12), 0.45, {}],
 		["detalhe a 60 cm", Vector3(0.23, 1.06, 0.03), Vector2(-24, 14), 0.62, {}],
 	]},
 	"luminaria": {"fundo": 0.0, "vistas": [
-		["frente, apagada", Vector3(0, 0, 0.03), Vector2(0, 0), 0.72, {}],
-		["três quartos, acesa à noite", Vector3(0, 0, 0.03), Vector2(36, 16), 0.72, {}, "noturna"],
+		# A primeira vista é neutra: o céu é o mesmo recurso em todas, e a noturna escureceria os reflexos das outras.
 		["aro aberto para trocar a lâmpada", Vector3(0, 0.02, 0.05), Vector2(-28, -14), 0.85, {"aro": Vector3(-75, 0, 0)}],
+		["três quartos, acesa à noite", Vector3(0, 0, 0.03), Vector2(36, 16), 0.72, {}, "noturna"],
+		["acesa à noite, a 1,8 m", Vector3(0, 0, 0.03), Vector2(20, 0), 1.8, {}, "noturna"],
 		["detalhe a 25 cm", Vector3(0.07, -0.035, 0.045), Vector2(26, 14), 0.27, {}],
 	]},
 	"xicara": {"cena": "xicara_com_pires", "vistas": [

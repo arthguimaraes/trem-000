@@ -270,9 +270,9 @@ class Malha:
                         bm.faces.new(cantos)
         self.juntar(bm, material, matriz, desgaste, 0.0, veio, False)
 
-    def texto(self, linha, altura, material, matriz, *, relevo=0.0003, forma=None, curvas=2, largura=None, colada=False):
+    def texto(self, linha, altura, material, matriz, *, relevo=0.0003, forma=None, curvas=2, cortes=5, largura=None, colada=False):
         """Letras em Barlow Condensed, centradas, na segunda cor do material. `forma(p)` as dobra sobre a peça.
-        `colada` tira o fundo, que ninguém vê; nas letras com menos de 2 cm, tira também a lateral."""
+        `colada` tira o fundo, que ninguém vê; nas letras com até 3 cm, tira também a lateral."""
         fonte = bpy.data.fonts.load(str(FONTE), check_existing=True)
         dados = bpy.data.curves.new("texto", "FONT")
         dados.body, dados.font, dados.align_x, dados.align_y = linha, fonte, "CENTER", "CENTER"
@@ -287,11 +287,11 @@ class Malha:
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
         if forma:  # em peça curva, a letra precisa de linhas no meio para acompanhar a superfície
             baixo, alto = min(v.co.y for v in bm.verts), max(v.co.y for v in bm.verts)
-            for i in range(1, 6):
-                bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, baixo + (alto - baixo) * i / 6, 0), plane_no=(0, 1, 0))
+            for i in range(1, cortes + 1):
+                bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, baixo + (alto - baixo) * i / (cortes + 1), 0), plane_no=(0, 1, 0))
         if colada:
             bm.normal_update()
-            sobra = [f for f in bm.faces if f.normal.z < (0.5 if altura < 0.02 else -0.5)]
+            sobra = [f for f in bm.faces if f.normal.z < (0.5 if altura <= 0.03 else -0.5)]
             bmesh.ops.delete(bm, geom=sobra, context="FACES")
         x = [v.co.x for v in bm.verts]
         y = [v.co.y for v in bm.verts]

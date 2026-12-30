@@ -7,7 +7,7 @@
 | `jogo/texturas/tecido_*.jpg` | colormass e Rico Cilliers | https://polyhaven.com/a/velour_velvet | CC0 |
 | `jogo/texturas/estudio.hdr` | Sergej Majboroda | https://polyhaven.com/a/studio_small_09 | CC0 |
 | `jogo/texturas/inox_*.jpg` | ambientCG | https://ambientcg.com/view?id=Metal009 | CC0 |
-| `jogo/texturas/ferro_*.jpg` | ambientCG | https://ambientcg.com/view?id=Metal027 | CC0 |
+| `jogo/texturas/ferro_rug.jpg` | ambientCG | https://ambientcg.com/view?id=Metal027 | CC0 |
 | `jogo/texturas/borracha_*.jpg` (também no `piso_borracha`) | ambientCG | https://ambientcg.com/view?id=Rubber004 | CC0 |
 | `jogo/texturas/papel_*.jpg` | ambientCG | https://ambientcg.com/view?id=Paper001 | CC0 |
 | `jogo/texturas/riscos.jpg` | ambientCG | https://ambientcg.com/view?id=Scratches005 | CC0 |
@@ -16,4 +16,4 @@
 
 Os sons em `jogo/sons/` são do projeto: `ferramentas/gerar_sons.py` calcula as ondas, sem gravação de terceiros.
 
-O relevo do esmalte e do laminado é gerado pela Godot, sem arquivo de terceiros. As cores vêm da paleta em `arte/padroes.py`: a textura só dá a variação.
+O relevo do esmalte e do ferro pintado e os pontos do laminado são gerados pela Godot, sem arquivo de terceiros. As cores vêm da paleta em `arte/padroes.py`: a textura só dá a variação.

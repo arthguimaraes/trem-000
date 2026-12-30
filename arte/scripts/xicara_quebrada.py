@@ -11,7 +11,7 @@ SEMENTES = [(0.000, 0.000, 0.004), (-0.034, -0.020, 0.040), (0.004, -0.040, 0.04
 
 
 def gerar(saida):
-    exportar(saida, quebrar(xicara.malha(), SEMENTES), (xicara.RAIO + 0.0669, 2 * xicara.RAIO, xicara.ALTURA), separadas=True)
+    exportar(saida, quebrar(xicara.malha(lados=52, curvas=1), SEMENTES), (xicara.RAIO + 0.0669, 2 * xicara.RAIO, xicara.ALTURA), separadas=True)
 
 
 if __name__ == "__main__":

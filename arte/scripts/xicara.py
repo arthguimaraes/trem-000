@@ -1,4 +1,4 @@
-"""Xícara de café da companhia: louça grossa de ferrovia, friso e sigla em verde. Origem no pé, no meio."""
+"""Xícara de café da companhia: louça grossa de ferrovia, friso e nome em verde. Origem no pé, no meio."""
 import math
 import sys
 from pathlib import Path
@@ -38,24 +38,26 @@ def suave(pontos, n=3):
     return saida + [p[-1]]
 
 
-def malha():
+def malha(lados=60, curvas=2):
+    """Os cacos usam menos lados e letra mais simples: juntos, têm o dobro de faces."""
     x = Malha("xicara")
     # A colher risca o fundo, e a boca perde o brilho onde se bebe, do lado oposto ao da mão direita.
     uso = lambda p: max(0.42 * perto(p, (0, 0, 0.007), (0.032, 0.032, 0.012)), 0.38 * perto(p, (-0.03, -0.03, 0.062), (0.03, 0.03, 0.008)), 0.5 if p.z < 0.0005 else 0)
-    x.pilha(circulo(RAIO, 56), [(RAIO - r, z) for r, z in FORA + DENTRO], "esmalte", desgaste=uso, tinta=friso)
+    x.pilha(circulo(RAIO, lados), [(RAIO - r, z) for r, z in FORA + DENTRO], "esmalte", desgaste=uso, tinta=friso)
     # Asa: cabe um dedo, e as pontas entram na parede da xícara.
     caminho = [(0.0385, 0.0500), (0.0430, 0.0508), (0.0500, 0.0512), (0.0570, 0.0496), (0.0622, 0.0452), (0.0640, 0.0390), (0.0626, 0.0322), (0.0580, 0.0262),
                (0.0510, 0.0215), (0.0440, 0.0192), (0.0385, 0.0190), (0.0350, 0.0200)]
     grossura = [1.45, 1.22, 1.03, 1, 1, 1, 1, 1, 1.05, 1.18, 1.35, 1.45]
     asa = suave([(a, g, z) for (a, z), g in zip(caminho, grossura)])  # a grossura viaja no lugar do Y
-    x.tubo([(q.x, 0, q.z) for q in asa], [(0.0029 * q.y, 0.0046 * q.y, 2.4) for q in asa], "esmalte", lados=12, cima=(0, 1, 0), desgaste=lambda p: 0.12)
+    x.tubo([(q.x, 0, q.z) for q in asa], [(0.0029 * q.y, 0.0046 * q.y, 2.4) for q in asa], "esmalte", lados=12 if curvas > 1 else 10, cima=(0, 1, 0), desgaste=lambda p: 0.12)
 
-    def dobra(p):
-        z = 0.0300 + p.y
+    def dobra(p, meio):
+        z = meio + p.y
         r = raio_em(z) + p.z
         a = p.x / RAIO
         return Vector((r * math.sin(a), -r * math.cos(a), z))
-    x.texto("C.F.M.", 0.0105, "esmalte", em(0, 0, 0), relevo=0.00020, forma=dobra, curvas=3)
+    for linha, altura, meio in (("GRAY COAST", 0.0074, 0.0372), ("RAILWAY", 0.0050, 0.0286)):
+        x.texto(linha, altura, "esmalte", em(0, 0, 0), relevo=0.00020, forma=lambda p, m=meio: dobra(p, m), curvas=curvas, cortes=1)
     return x
 
 

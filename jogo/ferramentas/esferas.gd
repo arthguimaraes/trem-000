@@ -1,6 +1,6 @@
 extends SceneTree
 ## Os doze materiais em esferas de 12 cm, nas luzes neutra, âmbar e noturna.
-## Uso: godot --path jogo --script res://ferramentas/esferas.gd -- saida.png
+## Uso: godot --path jogo --script res://ferramentas/esferas.gd -- saida.png [até três materiais, vistos de perto]
 
 const TELA: Vector2i = Vector2i(1800, 900)
 const RAIO: float = 0.06
@@ -11,6 +11,9 @@ func _initialize() -> void:
 	for arquivo: String in DirAccess.get_files_at("res://materiais"):
 		if arquivo.get_extension() == "tres":
 			nomes.append(arquivo.get_basename())
+	var escolhidos: PackedStringArray = OS.get_cmdline_user_args().slice(1)
+	if not escolhidos.is_empty():
+		nomes.assign(escolhidos)
 	var telas: Array[SubViewport] = []
 	for modo: String in ["neutra", "ambar", "noturna"]:
 		telas.append(_tela(modo, nomes))
@@ -37,17 +40,19 @@ func _tela(modo: String, nomes: Array[String]) -> SubViewport:
 	var camera: Camera3D = Camera3D.new()
 	camera.fov = 20.0
 	tela.add_child(camera)
-	camera.look_at_from_position(Vector3(0, 0.0, 1.05), Vector3.ZERO)
+	var colunas: int = mini(nomes.size(), 6)
+	var perto: float = 6.0 / colunas
+	camera.look_at_from_position(Vector3(0, 0.0, 1.05 / perto), Vector3.ZERO)
 	for i: int in nomes.size():
 		var esfera: MeshInstance3D = MeshInstance3D.new()
 		esfera.mesh = _esfera()
 		esfera.material_override = load("res://materiais/%s.tres" % nomes[i])
-		esfera.position = Vector3((i % 6 - 2.5) * 0.122, 0.085 - 0.175 * (i / 6), 0)
+		esfera.position = Vector3((i % 6 - (colunas - 1) / 2.0) * 0.122, 0.085 - 0.175 * (i / 6) if nomes.size() > 6 else 0.0, 0)
 		tela.add_child(esfera)
 		var rotulo: Label = Label.new()
 		rotulo.text = nomes[i]
 		rotulo.add_theme_font_size_override("font_size", 22)
-		rotulo.position = Vector2(60 + (i % 6) * 296, 385 + 425 * (i / 6))
+		rotulo.position = Vector2(60 + (i % 6) * 296 * perto, 385 + 425 * (i / 6) if nomes.size() > 6 else 850)
 		tela.add_child(rotulo)
 	return tela
 

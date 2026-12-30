@@ -54,15 +54,17 @@ def gerar(saida):
     base.pilha(caixa, [(0, 0), (0, 0.0335), (0.0012, 0.0355), (0.0060, 0.0355), (0.0072, 0.0340), (0.0078, 0.0040), (0.02, 0.0035)],
                "ferro_pintado", matriz=em(0, 0, 0, FRENTE),
                desgaste=lambda p: 0.15 + 0.5 * perto(p, (0, -0.035, -ALTURA / 2), (0.11, 0.02, 0.02)))
-    base.pilha(caixa, [(0.0090, 0.0040), (0.0084, 0.0335), (0.0096, 0.0335), (0.0125, 0.0160), (0.0190, 0.0085), (0.0340, 0.0060)],
+    # Peça separada: a luz de dentro bate só nela, e a da sala, só na caixa.
+    refletor = Malha("refletor")
+    refletor.pilha(caixa, [(0.0090, 0.0040), (0.0084, 0.0335), (0.0096, 0.0335), (0.0125, 0.0160), (0.0190, 0.0085), (0.0340, 0.0060)],
                "esmalte", matriz=em(0, 0, 0, FRENTE))
     base.pilha(caixa, [(0.0010, 0.0350), (0.0004, 0.0368), (0.0010, 0.0386), (0.0060, 0.0386), (0.0060, 0.0350)],
                "borracha", anel=True, matriz=em(0, 0, 0, FRENTE))
     for x in (-0.082, 0.082):  # prendem a caixa na parede
-        base.parafuso(em(x, -0.0060, 0, FRENTE), seg=16)
+        refletor.parafuso(em(x, -0.0060, 0, FRENTE), seg=16)
     # Soquete de porcelana sobre um pé de inox.
-    base.caixa((-0.062, LAMPADA + 0.006, -0.011), (-0.040, -0.0055, 0.011), "inox_escovado", CHANFRO_METAL)
-    base.pilha(circulo(0.0145, 28), [(0.0012, 0), (0, 0.0012), (0, 0.0100), (0.0010, 0.0112), (0.0010, 0.0128), (0, 0.0140), (0, 0.0300), (0.0012, 0.0312), (0.0045, 0.0312)],
+    refletor.caixa((-0.062, LAMPADA + 0.006, -0.011), (-0.040, -0.0055, 0.011), "inox_escovado", CHANFRO_METAL)
+    refletor.pilha(circulo(0.0145, 28), [(0.0012, 0), (0, 0.0012), (0, 0.0100), (0.0010, 0.0112), (0.0010, 0.0128), (0, 0.0140), (0, 0.0300), (0.0012, 0.0312), (0.0045, 0.0312)],
                "esmalte", matriz=em(-0.066, LAMPADA, 0, DEITADO))
     ey, ez = EIXO
     for x in (-0.026, 0.0145):  # gomos fixos da dobradiça
@@ -92,7 +94,7 @@ def gerar(saida):
     lampada.pilha(circulo(0.0125, 24),
                   [(0.0045, 0), (0.0040, 0.0040), (0.0012, 0.0110), (0, 0.0170), (0, 0.0580), (0.0010, 0.0660), (0.0040, 0.0730), (0.0080, 0.0765), (0.0115, 0.0775)],
                   "esmalte", matriz=em(-0.0290, LAMPADA, 0, DEITADO), emissao=1.0)
-    exportar(saida, [base, aro, vidro(aro), lampada], (LARGURA + 0.003, 0.0607, ALTURA + 0.0092))
+    exportar(saida, [base, refletor, aro, vidro(aro), lampada], (LARGURA + 0.003, 0.0607, ALTURA + 0.0092))
 
 
 if __name__ == "__main__":

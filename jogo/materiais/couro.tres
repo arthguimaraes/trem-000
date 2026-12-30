@@ -10,11 +10,11 @@
 [resource]
 resource_name = "couro"
 shader = ExtResource("shader")
-shader_parameter/contraste_cor = 0.8
+shader_parameter/contraste_cor = 0.25
 shader_parameter/cor = Color(0.121569, 0.227451, 0.188235, 1)
 shader_parameter/cor_exposta = Color(0.290196, 0.352941, 0.282353, 1)
-shader_parameter/forca_manchas = 0.12
-shader_parameter/forca_normal = 1.0
+shader_parameter/forca_manchas = 0.08
+shader_parameter/forca_normal = 0.9
 shader_parameter/forca_riscos = 0.1
 shader_parameter/limite_exposto = 0.9
 shader_parameter/manchas = ExtResource("manchas")
@@ -26,5 +26,5 @@ shader_parameter/riscos = ExtResource("riscos")
 shader_parameter/rugosidade = 0.5
 shader_parameter/rugosidade_gasta = 0.33
 shader_parameter/sujeira = 0.6
-shader_parameter/tamanho_textura = 0.4
-shader_parameter/variacao_rugosidade = 0.7
+shader_parameter/tamanho_textura = 0.16
+shader_parameter/variacao_rugosidade = 0.45
