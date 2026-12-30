@@ -1,0 +1,7 @@
+.godot/
+*.blend1
+__pycache__/
+.claude/settings.local.json
+CLAUDE.local.md
+build/
+capturas/tmp/
