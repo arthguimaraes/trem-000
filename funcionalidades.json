@@ -95,7 +95,7 @@
         "Validação sem erro",
         "Aprovação do Arthur registrada"
       ],
-      "passa": false
+      "passa": true
     },
     {
       "id": "F09",
@@ -250,7 +250,7 @@
       "categoria": "jogo",
       "descricao": "Perguntas usam só assuntos conhecidos",
       "verificacao": [
-        "Falar com Dalva antes e depois de saber do paletó",
+        "Falar com Ana antes e depois de saber do paletó",
         "Comparar os assuntos disponíveis"
       ],
       "passa": false
@@ -261,7 +261,7 @@
       "categoria": "jogo",
       "descricao": "Confronto de contradições",
       "verificacao": [
-        "Testar as quatro contradições da seção 4.4",
+        "Testar as cinco contradições da seção 4.4",
         "Testar pares errados"
       ],
       "passa": false
@@ -272,7 +272,7 @@
       "categoria": "jogo",
       "descricao": "Intervenções mudam o ciclo",
       "verificacao": [
-        "Entregar o telegrama 47 a Anselmo",
+        "Entregar o telegrama 47 a Frank",
         "Ver o trem frear e descarrilar mesmo assim"
       ],
       "passa": false
@@ -326,7 +326,7 @@
       "id": "F29",
       "etapa": 4,
       "categoria": "arte",
-      "descricao": "Dalva e Brandt reconhecíveis de longe",
+      "descricao": "Ana e Victor reconhecíveis de longe",
       "verificacao": [
         "Capturar as silhuetas a 10 m, sem cor",
         "Aprovação do Arthur"
@@ -398,7 +398,7 @@
       "descricao": "Quatro finais apresentados",
       "verificacao": [
         "Jogar cada final",
-        "A porta surge depois da pergunta a Dalva"
+        "A porta surge depois da pergunta a Ana"
       ],
       "passa": false
     },
@@ -595,6 +595,181 @@
       "verificacao": [
         "Tocar, arrastar, bater e quebrar cada material",
         "Quatro variações por som"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F53",
+      "etapa": 3,
+      "categoria": "história",
+      "descricao": "Corpo e fala seguem fontes diferentes",
+      "verificacao": [
+        "As cinco linhas da tabela 4.4 podem ser observadas e confrontadas"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F54",
+      "etapa": 3,
+      "categoria": "história",
+      "descricao": "Ana lembra dos ciclos",
+      "verificacao": [
+        "Três estágios",
+        "Sem perda ao reiniciar ou carregar um jogo salvo"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F55",
+      "etapa": 3,
+      "categoria": "história",
+      "descricao": "Cada prova muda o trem",
+      "verificacao": [
+        "Testar as 24 ordens possíveis das quatro provas"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F56",
+      "etapa": 3,
+      "categoria": "história",
+      "descricao": "Suspeita de Nora se resolve",
+      "verificacao": [
+        "O caso termina com e sem as cartas de Ben"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F57",
+      "etapa": 3,
+      "categoria": "história",
+      "descricao": "Quatro anotações de Arthur",
+      "verificacao": [
+        "Uma por vagão",
+        "Mesma letra da caderneta"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F58",
+      "etapa": 3,
+      "categoria": "história",
+      "descricao": "História revisada e personagens aprovados",
+      "verificacao": [
+        "Seção 12.6 completa, antes dos outros itens da etapa"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F59",
+      "etapa": 6,
+      "categoria": "arte",
+      "descricao": "Versões antes e depois de cada mudança",
+      "verificacao": [
+        "Capturas dos quatro pares, no mesmo ponto de câmera"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F60",
+      "etapa": 2,
+      "categoria": "visual",
+      "descricao": "Antisserrilhado sem falhas na sala de prova",
+      "verificacao": [
+        "Aceite da seção 7.10 completo, com a comparação dos métodos"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F61",
+      "etapa": 6,
+      "categoria": "visual",
+      "descricao": "Antisserrilhado em todos os carros",
+      "verificacao": [
+        "Aceite da seção 7.10 em cada carro"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F62",
+      "etapa": 9,
+      "categoria": "visual",
+      "descricao": "Antisserrilhado no .exe final",
+      "verificacao": [
+        "Aceite da seção 7.10 no executável"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F63",
+      "etapa": 2,
+      "categoria": "som",
+      "descricao": "Piloto de quatro materiais",
+      "verificacao": [
+        "Página de escuta pronta",
+        "Escolha do Arthur registrada"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F64",
+      "etapa": 3,
+      "categoria": "som",
+      "descricao": "Sons provisórios das pistas",
+      "verificacao": [
+        "Telégrafo, porta, válvula e freada localizáveis, com legenda"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F65",
+      "etapa": 7,
+      "categoria": "som",
+      "descricao": "Eco e abafamento por carro",
+      "verificacao": [
+        "Mesma fonte ouvida em cada carro, com porta aberta e fechada"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F66",
+      "etapa": 7,
+      "categoria": "som",
+      "descricao": "Seis falas mecânicas",
+      "verificacao": [
+        "Arthur reconhece cada personagem só pelo som"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F67",
+      "etapa": 7,
+      "categoria": "som",
+      "descricao": "Música em camadas",
+      "verificacao": [
+        "Transições sem corte",
+        "Tema se resolve só no final da porta"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F68",
+      "etapa": 7,
+      "categoria": "som",
+      "descricao": "Mixagem",
+      "verificacao": [
+        "Nada estoura no descarrilamento",
+        "As pistas continuam audíveis"
+      ],
+      "passa": false
+    },
+    {
+      "id": "F69",
+      "etapa": 7,
+      "categoria": "som",
+      "descricao": "Licenças completas",
+      "verificacao": [
+        "Todo arquivo do jogo tem linha em docs/licencas.md"
       ],
       "passa": false
     }

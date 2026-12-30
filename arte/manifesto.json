@@ -119,6 +119,21 @@
     "sha256": "f0ff1ee3f831ace6735f81cc3c5ed8965ad6a14651b51a8343c81bc4aa4cbbcf"
   },
   {
+    "nome": "poltrona",
+    "medidas": [
+      0.793,
+      1.055,
+      0.923
+    ],
+    "triangulos": 14802,
+    "materiais": [
+      "couro",
+      "cromo",
+      "inox_escovado"
+    ],
+    "sha256": "f30820ac374ae1507c13dab959ef56cf304f864e6f7e4b079ae4abb8d2597a03"
+  },
+  {
     "nome": "porta_interna",
     "medidas": [
       0.746,

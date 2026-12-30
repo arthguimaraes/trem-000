@@ -1,31 +1,38 @@
 # Progresso
 
-**Etapa atual:** 1, modelos-padrão. Parada à espera da aprovação da nova poltrona.
+**Etapa atual:** 1, modelos-padrão. Só falta a F09. A etapa 2 não começou.
 
 **Pronto:**
 - Medidas, paleta e doze materiais (F06 e F07).
-- Onze peças aprovadas pelo Arthur e congeladas em `arte/aprovados/`: maçaneta, porta interna, luminária, parafuso, rebite, janela, módulos de parede e teto, xícara, pires e placa.
-- Poltrona refeita a partir de três fotos reais, com os links na ficha: `capturas/etapa1/poltrona.png` e, dentro do carro, `encaixe.png`. Falta o Arthur aprovar.
+- Doze peças aprovadas pelo Arthur e congeladas em `arte/aprovados/`: maçaneta, porta interna, luminária, parafuso, rebite, poltrona, janela, módulos de parede e teto, xícara, pires e placa. Isso fecha a F08.
+- Especificação nova no projeto, com os nomes novos em todos os arquivos. `funcionalidades.json` ganhou as F53 a F69.
+- Oito agentes novos em `.claude/agents/`, copiados das seções 12.5 e 13.4. Nenhum rodou ainda.
+- Regras de antisserrilhado, agentes e som no `CLAUDE.md`.
 - Couro com grão fino. Esmalte, ferro pintado e laminado separados pelo brilho e pela superfície: veja `tres_cremes.png`.
 - Xícara e placa com o nome Gray Coast Railway; a placa está em inglês.
 - Quadros em ordem em `porta_abrindo/` e `xicara_quebrando/`, gravados por `jogo/ferramentas/sequencia.gd`.
 - Xícara e pires com física, som de contato e cacos. O teste da louça roda na verificação: parada no pires ela não anda, de 2 cm não quebra e de 1 m quebra.
 - `jogo/cenas/prova_encaixe.tscn` monta um trecho de carro para conferir as junções. A luz é provisória.
-- `ferramentas/aprovar.py` e a proteção pelo manifesto. Testado em uma cópia: acusa o aprovado alterado e volta a passar quando ele é restaurado.
+- `ferramentas/aprovar.py` e a proteção pelo manifesto. Testado em uma cópia antes de haver aprovados reais: acusa o aprovado alterado e volta a passar quando ele é restaurado.
 
 **Falta na etapa 1:**
-- O Arthur aprovar a poltrona e rodar `ferramentas/aprovar.py poltrona`. O Claude não grava em `arte/aprovados/`. Isso fecha a F08.
 - F09: ver a verificação falhar com um aprovado alterado. A regra que protege `aprovados/` barra o Claude até em uma cópia do projeto; o Arthur faz o teste ou autoriza outro jeito.
+- `artista-tecnico`, `revisor` e `produtor` no fechamento da etapa, pela tabela da seção 13.1.
+
+**Revisão da história, pendente:** a seção 12.1 manda rodar o `editor-de-historia` já na primeira leitura. Não rodou, porque o Arthur pediu para parar depois do commit. Faltam `docs/personagens.md` e `docs/revisao-historia.md`. É obrigatória antes da etapa 3.
 
 **Para a etapa 2, pedido pelo Arthur:**
 - Bancada da louça: xícara e pires quebrados ficaram para lá. Corrigir a faixa verde na fratura, acrescentar o pó branco e impedir que a xícara suba ao bater.
 - Cena de encaixe: luz menos uniforme, com áreas de sombra; rodapé e batente encostando sem fresta; variação entre os painéis. Janela, módulos e porta estão congelados: o que exigir mudar o modelo precisa de nova aprovação.
+- Antisserrilhado da seção 7.10 (F60): comparar MSAA 4x com SMAA, MSAA 8x e TAA na sala de prova.
+- Piloto de som (F63): criar `ferramentas/ouvir.html`. Os sons da louça de hoje são sintetizados e não passaram pela escolha do Arthur, então não estão prontos. A seção 14.1 pede gravação real para louça.
 
 **Falta decidir (Arthur):**
-- O Arthur vai trocar a `ESPECIFICACAO.md`. As decisões já tomadas estão em `docs/decisoes.md`.
-- O sistema mostra uma RTX 3060 Ti de 8 GB. Uma anotação antiga dizia RTX 5060, e a especificação cita a RTX 4060 Ti. Isso pesa nas metas de desempenho da etapa 2.
+- `audio_bruto/sons.txt` lista sons CC BY e CC BY-NC. A seção 14.2 só aceita CC0 do Freesound e proíbe a restrição não comercial. Decidir antes do piloto de som.
+- F67, "Música em camadas", vem da seção 14.7 e pede o tema próprio da 14.6. A decisão que vale é usar músicas existentes na versão pessoal. Resolver na etapa 7 como a F67 será conferida.
+- `jogo/textos/amostras.json` ainda não tem as três amostras novas da seção 5.6: Frank antes do tacógrafo, Ana mais tarde e Arthur.
 
-**Próximo passo:** com a poltrona congelada, fechar F08 e F09 e abrir a etapa 2, depois de ler a especificação nova.
+**Próximo passo, no PC de casa (RTX 4060 Ti):** a `etapa-1` ainda não foi enviada ao GitHub, e `audio_bruto/` fica fora do Git: leve os dois. Depois, conferir `docs/ambiente.md` nessa máquina, fechar a F09 e rodar os agentes de fim de etapa. A etapa 2 só começa quando o Arthur pedir. O desempenho é medido só nesse PC.
 
 **Bom saber:**
 - `folha.py` grava duas folhas por vez. Cinco Godots juntas esgotaram a memória da placa de vídeo.

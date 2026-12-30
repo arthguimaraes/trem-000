@@ -1,34 +1,34 @@
 [
   {
-    "id": "dalva_paleto",
-    "personagem": "dalva",
+    "id": "ana_paleto",
+    "personagem": "ana",
     "texto": "O senhor da seis deixou o paletó comigo. Três e seis. Eu anoto, senão somem com as coisas e a culpa é minha.",
-    "excecao": "Dalva e Nicanor falam em frases curtas e emendadas"
+    "excecao": "Ana e Leo falam em frases curtas e emendadas"
   },
   {
-    "id": "brandt_sono",
-    "personagem": "brandt",
+    "id": "victor_sono",
+    "personagem": "victor",
     "texto": "Dormi antes das três. Pergunte à camareira."
   },
   {
-    "id": "irene_relogio",
-    "personagem": "irene",
+    "id": "nora_relogio",
+    "personagem": "nora",
     "texto": "Meu relógio atrasa quatro minutos. Não mandei arrumar porque já me acostumei."
   },
   {
-    "id": "nicanor_cafe",
-    "personagem": "nicanor",
+    "id": "leo_cafe",
+    "personagem": "leo",
     "texto": "Café preto, cabine seis. Voltou pela metade. Quem pede café pra dormir?",
-    "excecao": "Dalva e Nicanor falam em frases curtas e emendadas"
+    "excecao": "Ana e Leo falam em frases curtas e emendadas"
   },
   {
-    "id": "celso_nega",
-    "personagem": "celso",
+    "id": "tom_nega",
+    "personagem": "tom",
     "texto": "Não chegou nada. Noite parada."
   },
   {
-    "id": "anselmo_freio",
-    "personagem": "anselmo",
+    "id": "frank_freio",
+    "personagem": "frank",
     "texto": "Eu freei. Escreve isso aí."
   }
 ]
