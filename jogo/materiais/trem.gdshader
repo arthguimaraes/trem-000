@@ -1,10 +1,12 @@
 shader_type spatial;
 // Shader dos onze materiais opacos da seção 6.4. Cada .tres muda só os parâmetros.
-// Pesos na cor do vértice, gravados por arte/kit.py: R = desgaste, G = abertura, B = emissão.
+// Pesos na cor do vértice, gravados por arte/kit.py: R = desgaste, G = abertura, B = emissão,
+// alfa = segunda cor (1 = cor de base, 0 = letra ou friso pintado).
 // O UV vem em metros.
 
 group_uniforms base;
 uniform vec3 cor : source_color = vec3(0.5);
+uniform vec3 cor_pintada : source_color = vec3(0.1216, 0.2275, 0.1882);  // verde-garrafa da companhia
 uniform float metalico : hint_range(0.0, 1.0, 1.0) = 0.0;
 uniform float rugosidade : hint_range(0.0, 1.0) = 0.5;
 uniform float tamanho_textura = 1.0;
@@ -52,7 +54,7 @@ void fragment() {
 	vec3 media = max(textureLod(mapa_cor, vec2(0.5), 20.0).rgb, vec3(0.001));
 	vec3 foto = texture(mapa_cor, uv).rgb / media;
 	foto = mix(vec3(dot(foto, vec3(0.3, 0.55, 0.15))), foto, matiz);
-	vec3 base = cor * mix(vec3(1.0), foto, contraste_cor);
+	vec3 base = mix(cor_pintada, cor, step(0.5, COLOR.a)) * mix(vec3(1.0), foto, contraste_cor);
 	base *= 1.0 + (variacao - 0.5) * 0.12 * step(0.001, variacao);
 	float rug = rugosidade + (texture(mapa_rugosidade, uv).r - textureLod(mapa_rugosidade, vec2(0.5), 20.0).r) * variacao_rugosidade;
 

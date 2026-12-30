@@ -10,6 +10,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from aprovar import conferir
 from gerar_modelos import MODELOS, gerar
 from programas import GODOT, JOGO, RAIZ, rodar
 
@@ -55,11 +56,15 @@ def materiais():
     return "\n".join(falhas)
 
 
+def aprovados():
+    return "\n".join(conferir())
+
+
 def godot():
     certo, versao = rodar(GODOT, "--version")
     if not certo or not versao.startswith(VERSAO_GODOT):
         return f"O projeto usa a Godot {VERSAO_GODOT}. Resposta: {versao}"
-    for argumentos in (["--import"], ["--script", "res://ferramentas/verificar.gd"]):
+    for argumentos in (["--import"], ["--script", "res://ferramentas/verificar.gd"], ["--fixed-fps", "60", "--script", "res://ferramentas/verificar_louca.gd"]):
         certo, saida = rodar(GODOT, "--headless", "--path", JOGO, *argumentos)
         if not certo:
             return saida
@@ -74,9 +79,9 @@ def cronometrar(teste):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
-    # As quatro não dependem uma da outra: rodam juntas para o hook não atrasar o trabalho.
+    # As cinco não dependem uma da outra: rodam juntas para o hook não atrasar o trabalho.
     with ThreadPoolExecutor() as grupo:
-        resultados = list(grupo.map(cronometrar, (textos, modelos, materiais, godot)))
+        resultados = list(grupo.map(cronometrar, (textos, modelos, materiais, aprovados, godot)))
     falhou = any(erro for _, erro, _ in resultados)
     relatorio = "\n".join(f"{'FALHOU' if erro else 'ok    '} {nome} ({segundos:.1f} s)" + (f"\n{erro}" if erro else "")
                           for nome, erro, segundos in resultados)

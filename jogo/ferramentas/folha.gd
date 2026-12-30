@@ -7,7 +7,7 @@ const REFERENCIA: int = 1000
 const ABERTURA: float = 26.0
 
 ## Cada vista: rótulo, alvo, direção em graus (giro, altura), distância, partes giradas e modo da luz.
-## Sem modo, a luz é neutra e as lâmpadas da peça ficam apagadas.
+## Um número no fim afasta os cacos de uma peça quebrada. Sem modo, a luz é neutra e as lâmpadas da peça ficam apagadas.
 const VISTAS: Dictionary = {
 	"macaneta": {"fundo": 0.0, "vistas": [
 		["frente", Vector3(-0.03, -0.045, 0.02), Vector2(0, 0), 0.60, {}],
@@ -27,6 +27,72 @@ const VISTAS: Dictionary = {
 		["aro aberto para trocar a lâmpada", Vector3(0, 0.02, 0.05), Vector2(-28, -14), 0.85, {"aro": Vector3(-75, 0, 0)}],
 		["detalhe a 25 cm", Vector3(0.07, -0.035, 0.045), Vector2(26, 14), 0.27, {}],
 	]},
+	"xicara": {"cena": "xicara_com_pires", "vistas": [
+		["com o pires, de frente", Vector3(0.005, 0.03, 0), Vector2(0, 16), 0.42, {}],
+		["três quartos", Vector3(0.005, 0.03, 0), Vector2(32, 32), 0.42, {}],
+		["por dentro", Vector3(0.0, 0.035, 0), Vector2(-25, 66), 0.42, {}],
+		["detalhe a 20 cm", Vector3(0.012, 0.042, 0.02), Vector2(18, 20), 0.21, {}],
+	]},
+	"pires": {"vistas": [
+		["de frente", Vector3(0, 0.008, 0), Vector2(0, 16), 0.44, {}],
+		["três quartos", Vector3(0, 0.008, 0), Vector2(32, 45), 0.44, {}],
+		["por baixo", Vector3(0, 0.008, 0), Vector2(20, -45), 0.44, {}],
+		["detalhe a 20 cm", Vector3(0.03, 0.012, 0.03), Vector2(24, 28), 0.21, {}],
+	]},
+	"xicara_quebrada": {"vistas": [
+		["cacos afastados", Vector3(0.005, 0.035, 0), Vector2(20, 24), 0.62, {}, "neutra", 0.7],
+		["por trás", Vector3(0.005, 0.035, 0), Vector2(200, 24), 0.62, {}, "neutra", 0.7],
+		["encaixados", Vector3(0.005, 0.03, 0), Vector2(20, 24), 0.40, {}, "neutra"],
+		["detalhe da fratura", Vector3(-0.01, 0.04, 0), Vector2(150, 40), 0.30, {}, "neutra", 0.7],
+	]},
+	"pires_quebrado": {"vistas": [
+		["cacos afastados", Vector3(0, 0.01, 0), Vector2(20, 45), 0.68, {}, "neutra", 0.4],
+		["de lado", Vector3(0, 0.01, 0), Vector2(-40, 25), 0.68, {}, "neutra", 0.4],
+		["encaixados", Vector3(0, 0.01, 0), Vector2(20, 45), 0.50, {}, "neutra"],
+		["detalhe da fratura", Vector3(0.03, 0.01, 0.03), Vector2(30, 35), 0.28, {}, "neutra", 0.4],
+	]},
+	"placa": {"fundo": 0.0, "vistas": [
+		["frente", Vector3(0, 0, 0), Vector2(0, 0), 0.92, {}],
+		["três quartos", Vector3(0, 0, 0), Vector2(36, 14), 0.92, {}],
+		["de lado, com a luz rasante", Vector3(0, 0, 0), Vector2(-66, 6), 0.80, {}],
+		["detalhe a 25 cm", Vector3(0.125, -0.045, 0), Vector2(18, 10), 0.28, {}],
+	]},
+	"parafuso": {"piso": -0.03, "vistas": [
+		["de lado", Vector3(0, -0.011, 0), Vector2(0, 0), 0.09, {}],
+		["três quartos", Vector3(0, -0.011, 0), Vector2(30, 35), 0.09, {}],
+		["por cima", Vector3(0, 0, 0), Vector2(0, 80), 0.05, {}],
+		["detalhe da fenda", Vector3(0, -0.002, 0), Vector2(30, 38), 0.035, {}],
+	]},
+	"rebite": {"piso": -0.012, "vistas": [
+		["de lado", Vector3(0, -0.0015, 0), Vector2(0, 0), 0.035, {}],
+		["três quartos", Vector3(0, -0.0015, 0), Vector2(30, 35), 0.035, {}],
+		["por baixo", Vector3(0, -0.002, 0), Vector2(20, -45), 0.035, {}],
+		["por cima", Vector3(0, 0, 0), Vector2(0, 80), 0.035, {}],
+	]},
+	"poltrona": {"vistas": [
+		["frente", Vector3(0, 0.53, 0), Vector2(0, 6), 2.7, {}],
+		["três quartos", Vector3(0, 0.52, 0), Vector2(38, 16), 3.1, {}],
+		["por trás", Vector3(0, 0.52, 0), Vector2(150, 12), 3.1, {}],
+		["detalhe a 60 cm", Vector3(-0.12, 0.52, 0.12), Vector2(-28, 28), 0.85, {}],
+	]},
+	"janela": {"vistas": [
+		["frente", Vector3(0, -0.03, 0), Vector2(0, 0), 2.6, {}],
+		["três quartos", Vector3(0, -0.03, 0), Vector2(35, 14), 2.6, {}],
+		["lado de fora", Vector3(0, -0.03, 0), Vector2(150, 8), 2.6, {}],
+		["detalhe a 40 cm", Vector3(-0.36, -0.33, 0.02), Vector2(28, 26), 0.6, {}],
+	], "piso": -0.6},
+	"modulo_parede": {"vistas": [
+		["por dentro", Vector3(0, 1.05, 0), Vector2(0, 0), 5.0, {}],
+		["três quartos", Vector3(0, 1.05, 0), Vector2(35, 10), 5.2, {}],
+		["por fora", Vector3(0, 1.05, 0), Vector2(150, 8), 5.2, {}],
+		["detalhe a 80 cm", Vector3(-0.38, 0.93, 0), Vector2(24, 14), 1.0, {}],
+	]},
+	"modulo_teto": {"vistas": [
+		["virado para cima", Vector3(0, 0, 0), Vector2(90, 40), 6.7, {".": Vector3(180, 0, 0)}],
+		["três quartos", Vector3(0, 0, 0), Vector2(40, 30), 6.2, {".": Vector3(180, 0, 0)}],
+		["perfil do canto", Vector3(0.62, -0.1, 1.2), Vector2(75, 14), 1.5, {".": Vector3(180, 0, 0)}],
+		["detalhe da saída de ar", Vector3(-0.42, -0.25, 0), Vector2(-28, 38), 1.0, {".": Vector3(180, 0, 0)}],
+	], "piso": -0.29},
 }
 
 
@@ -39,7 +105,7 @@ func _initialize() -> void:
 	for vista: Array in vistas:
 		telas.append(_tela(nome, vista, LADO))
 	for outro: String in VISTAS:
-		if outro != nome and telas.size() < 6:
+		if outro != nome and telas.size() < 6:  # as três primeiras são as que o Arthur aprovou
 			telas.append(_tela(outro, VISTAS[outro]["vistas"][1], REFERENCIA))
 	for i: int in 90:  # texturas, céu e sombras se estabilizam
 		await process_frame
@@ -70,18 +136,24 @@ func _tela(nome: String, vista: Array, lado: int) -> SubViewport:
 	tela.add_child(luz)
 	(luz.get_node("Principal") as DirectionalLight3D).directional_shadow_max_distance = float(vista[3]) * 2.0
 
-	var cena: String = "res://pecas/%s.tscn" % nome
+	var cena: String = "res://pecas/%s.tscn" % VISTAS[nome].get("cena", nome)
 	var peca: Node3D = (load(cena if ResourceLoader.exists(cena) else "res://modelos/%s.glb" % nome) as PackedScene).instantiate()
 	tela.add_child(peca)
+	for no: Node in ([peca] + peca.find_children("*", "RigidBody3D", true, false)):
+		if no is RigidBody3D:
+			(no as RigidBody3D).freeze = true  # na folha não há mesa
 	if vista.size() <= 5:
 		for no: Node in peca.find_children("*", "VisualInstance3D", true, false):
 			if no is Light3D:
 				(no as Light3D).visible = false
 			else:
 				(no as GeometryInstance3D).set_instance_shader_parameter("energia", 0.0)
+	if vista.size() > 6:  # peça quebrada: afasta os cacos do meio, para ver a fratura
+		for caco: Node in peca.get_children():
+			(caco as Node3D).position *= 1.0 + float(vista[6])
 	var giros: Dictionary = vista[4]
 	for parte: String in giros:
-		(peca.find_child(parte, true, false) as Node3D).rotation_degrees = giros[parte]
+		(peca if parte == "." else peca.find_child(parte, true, false) as Node3D).rotation_degrees = giros[parte]
 
 	var fundo: MeshInstance3D = MeshInstance3D.new()
 	fundo.mesh = PlaneMesh.new()
@@ -94,11 +166,12 @@ func _tela(nome: String, vista: Array, lado: int) -> SubViewport:
 	if VISTAS[nome].has("fundo"):  # peça de parede: o fundo é a parede onde ela está presa
 		fundo.rotation_degrees.x = 90
 		fundo.position.z = VISTAS[nome]["fundo"]
+	fundo.position.y = VISTAS[nome].get("piso", 0.0)
 	tela.add_child(fundo)
 
 	var camera: Camera3D = Camera3D.new()
 	camera.fov = ABERTURA
-	camera.near = 0.02
+	camera.near = 0.005
 	tela.add_child(camera)
 	var giro: Vector2 = vista[2]
 	var direcao: Vector3 = Basis.from_euler(Vector3(deg_to_rad(-giro.y), deg_to_rad(giro.x), 0)) * Vector3.BACK

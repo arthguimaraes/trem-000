@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://modelos/modulo_parede.glb" id="1"]
+[ext_resource type="PackedScene" path="res://modelos/janela.glb" id="2"]
+
+[node name="ModuloParede" instance=ExtResource("1")]
+
+[node name="Janela" parent="parede/encaixe_janela" instance=ExtResource("2")]

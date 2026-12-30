@@ -14,9 +14,14 @@ window/size/viewport_height=1080
 [importer_defaults]
 
 scene={
-"import_script/path": "res://ferramentas/importar_modelo.gd"
+"import_script/path": "res://ferramentas/importar_modelo.gd",
+"meshes/generate_lods": false
 }
 
 [rendering]
 
 renderer/rendering_method="forward_plus"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"

@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objeto_solto.gd" id="script"]
+[ext_resource type="PackedScene" path="res://modelos/pires.glb" id="modelo"]
+[ext_resource type="PackedScene" path="res://modelos/pires_quebrado.glb" id="quebrado"]
+[ext_resource type="AudioStream" path="res://sons/louca_toque_1.wav" id="toque1"]
+[ext_resource type="AudioStream" path="res://sons/louca_toque_2.wav" id="toque2"]
+[ext_resource type="AudioStream" path="res://sons/louca_toque_3.wav" id="toque3"]
+[ext_resource type="AudioStream" path="res://sons/louca_toque_4.wav" id="toque4"]
+[ext_resource type="AudioStream" path="res://sons/louca_quebra_1.wav" id="quebra1"]
+[ext_resource type="AudioStream" path="res://sons/louca_quebra_2.wav" id="quebra2"]
+[ext_resource type="AudioStream" path="res://sons/louca_quebra_3.wav" id="quebra3"]
+[ext_resource type="AudioStream" path="res://sons/louca_quebra_4.wav" id="quebra4"]
+
+[sub_resource type="PhysicsMaterial" id="louca"]
+friction = 0.35
+bounce = 0.12
+
+[sub_resource type="CylinderShape3D" id="fundo"]
+height = 0.0062
+radius = 0.036
+
+[sub_resource type="BoxShape3D" id="borda"]
+size = Vector3(0.045, 0.004, 0.056)
+
+[node name="Pires" type="RigidBody3D"]
+mass = 0.17
+physics_material_override = SubResource("louca")
+script = ExtResource("script")
+quebrado = ExtResource("quebrado")
+sons_toque = Array[AudioStream]([ExtResource("toque1"), ExtResource("toque2"), ExtResource("toque3"), ExtResource("toque4")])
+sons_quebra = Array[AudioStream]([ExtResource("quebra1"), ExtResource("quebra2"), ExtResource("quebra3"), ExtResource("quebra4")])
+
+[node name="Modelo" parent="." instance=ExtResource("modelo")]
+
+[node name="Fundo" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.0031, 0)
+shape = SubResource("fundo")
+
+[node name="Borda1" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.971399, -0.237453, -0, 0.237453, 0.971399, 0, 0, -0, 1, 0.0525, 0.0095, 0)
+shape = SubResource("borda")
+
+[node name="Borda2" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.686883, -0.167905, -0.707107, 0.237453, 0.971399, 0, 0.686883, -0.167905, 0.707107, 0.0371231, 0.0095, 0.0371231)
+shape = SubResource("borda")
+
+[node name="Borda3" type="CollisionShape3D" parent="."]
+transform = Transform3D(5.9481e-17, -1.45398e-17, -1, 0.237453, 0.971399, -3.08149e-33, 0.971399, -0.237453, 6.12323e-17, 3.2147e-18, 0.0095, 0.0525)
+shape = SubResource("borda")
+
+[node name="Borda4" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.686883, 0.167905, -0.707107, 0.237453, 0.971399, 0, 0.686883, -0.167905, -0.707107, -0.0371231, 0.0095, 0.0371231)
+shape = SubResource("borda")
+
+[node name="Borda5" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.971399, 0.237453, -1.22465e-16, 0.237453, 0.971399, -6.16298e-33, 1.18962e-16, -2.90796e-17, -1, -0.0525, 0.0095, 6.4294e-18)
+shape = SubResource("borda")
+
+[node name="Borda6" type="CollisionShape3D" parent="."]
+transform = Transform3D(-0.686883, 0.167905, 0.707107, 0.237453, 0.971399, 0, -0.686883, 0.167905, -0.707107, -0.0371231, 0.0095, -0.0371231)
+shape = SubResource("borda")
+
+[node name="Borda7" type="CollisionShape3D" parent="."]
+transform = Transform3D(-1.78443e-16, 4.36194e-17, 1, 0.237453, 0.971399, 6.16298e-33, -0.971399, 0.237453, -1.83697e-16, -9.64409e-18, 0.0095, -0.0525)
+shape = SubResource("borda")
+
+[node name="Borda8" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.686883, -0.167905, 0.707107, 0.237453, 0.971399, 0, -0.686883, 0.167905, 0.707107, 0.0371231, 0.0095, -0.0371231)
+shape = SubResource("borda")

@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://pecas/pires.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://pecas/xicara.tscn" id="2"]
+
+[node name="XicaraComPires" type="Node3D"]
+
+[node name="Pires" parent="." instance=ExtResource("1")]
+
+[node name="Xicara" parent="." instance=ExtResource("2")]
+position = Vector3(0, 0.0063, 0)

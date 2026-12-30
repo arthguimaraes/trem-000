@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://pecas/modulo_parede.tscn" id="parede"]
+[ext_resource type="PackedScene" path="res://modelos/modulo_teto.glb" id="teto"]
+[ext_resource type="PackedScene" path="res://pecas/luminaria.tscn" id="luminaria"]
+[ext_resource type="PackedScene" path="res://modelos/poltrona.glb" id="poltrona"]
+[ext_resource type="PackedScene" path="res://pecas/porta_interna.tscn" id="porta"]
+[ext_resource type="PackedScene" path="res://modelos/placa.glb" id="placa"]
+[ext_resource type="Material" path="res://materiais/piso_borracha.tres" id="piso"]
+[ext_resource type="Material" path="res://materiais/ferro_pintado.tres" id="pintura"]
+
+[ext_resource type="Texture2D" path="res://texturas/estudio.hdr" id="estudio"]
+
+[sub_resource type="PanoramaSkyMaterial" id="panorama"]
+panorama = ExtResource("estudio")
+energy_multiplier = 0.3
+
+[sub_resource type="Sky" id="ceu"]
+sky_material = SubResource("panorama")
+
+[sub_resource type="BoxMesh" id="chao"]
+material = ExtResource("piso")
+size = Vector3(3.75, 0.02, 2.8)
+
+[sub_resource type="BoxMesh" id="lateral"]
+material = ExtResource("pintura")
+size = Vector3(0.04, 2.4, 1.03)
+
+[sub_resource type="BoxMesh" id="verga"]
+material = ExtResource("pintura")
+size = Vector3(0.04, 0.36, 0.76)
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 1
+background_color = Color(0.055, 0.094, 0.133, 1)
+ambient_light_source = 2
+sky = SubResource("ceu")
+reflected_light_source = 2
+ambient_light_color = Color(1, 0.86, 0.68, 1)
+ambient_light_energy = 0.25
+tonemap_mode = 4
+ssao_enabled = true
+
+[node name="ProvaEncaixe" type="Node3D"]
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Chao" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.01, 0)
+mesh = SubResource("chao")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(-1.75, 1.65, 0.35)
+rotation_degrees = Vector3(-8, -76, 0)
+fov = 70.0
+current = true
+
+[node name="FundoA" type="MeshInstance3D" parent="."]
+position = Vector3(1.85, 1.2, -0.888)
+mesh = SubResource("lateral")
+instance_shader_parameters/desgaste_geral = 0.0
+
+[node name="FundoB" type="MeshInstance3D" parent="."]
+position = Vector3(1.85, 1.2, 0.888)
+mesh = SubResource("lateral")
+instance_shader_parameters/desgaste_geral = 0.0
+
+[node name="Verga" type="MeshInstance3D" parent="."]
+position = Vector3(1.85, 2.18, 0)
+mesh = SubResource("verga")
+instance_shader_parameters/desgaste_geral = 0.0
+
+[node name="Porta" parent="." instance=ExtResource("porta")]
+position = Vector3(1.86, 0, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Placa" parent="." instance=ExtResource("placa")]
+position = Vector3(1.829, 1.5, -0.75)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="ParedeA0" parent="." instance=ExtResource("parede")]
+position = Vector3(-1.25, 0, -1.4)
+
+[node name="ParedeB0" parent="." instance=ExtResource("parede")]
+position = Vector3(-1.25, 0, 1.4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Teto0" parent="." instance=ExtResource("teto")]
+position = Vector3(-1.25, 2.1, 0)
+
+[node name="LuzA0" parent="." instance=ExtResource("luminaria")]
+position = Vector3(-1.25, 1.9, -1.4)
+
+[node name="LuzB0" parent="." instance=ExtResource("luminaria")]
+position = Vector3(-1.25, 1.9, 1.4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ParedeA1" parent="." instance=ExtResource("parede")]
+position = Vector3(0, 0, -1.4)
+
+[node name="ParedeB1" parent="." instance=ExtResource("parede")]
+position = Vector3(0, 0, 1.4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Teto1" parent="." instance=ExtResource("teto")]
+position = Vector3(0, 2.1, 0)
+
+[node name="LuzA1" parent="." instance=ExtResource("luminaria")]
+position = Vector3(0, 1.9, -1.4)
+
+[node name="LuzB1" parent="." instance=ExtResource("luminaria")]
+position = Vector3(0, 1.9, 1.4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="ParedeA2" parent="." instance=ExtResource("parede")]
+position = Vector3(1.25, 0, -1.4)
+
+[node name="ParedeB2" parent="." instance=ExtResource("parede")]
+position = Vector3(1.25, 0, 1.4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Teto2" parent="." instance=ExtResource("teto")]
+position = Vector3(1.25, 2.1, 0)
+
+[node name="LuzA2" parent="." instance=ExtResource("luminaria")]
+position = Vector3(1.25, 1.9, -1.4)
+
+[node name="LuzB2" parent="." instance=ExtResource("luminaria")]
+position = Vector3(1.25, 1.9, 1.4)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Poltrona0" parent="." instance=ExtResource("poltrona")]
+position = Vector3(0.2, 0, -0.95)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Poltrona1" parent="." instance=ExtResource("poltrona")]
+position = Vector3(1.3, 0, -0.95)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Poltrona2" parent="." instance=ExtResource("poltrona")]
+position = Vector3(0.2, 0, 0.95)
+rotation_degrees = Vector3(0, -90, 0)

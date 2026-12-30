@@ -12,5 +12,8 @@
 | `jogo/texturas/papel_*.jpg` | ambientCG | https://ambientcg.com/view?id=Paper001 | CC0 |
 | `jogo/texturas/riscos.jpg` | ambientCG | https://ambientcg.com/view?id=Scratches005 | CC0 |
 | `jogo/texturas/manchas.jpg` | ambientCG | https://ambientcg.com/view?id=Fingerprints009 | CC0 |
+| `jogo/fontes/BarlowCondensed-SemiBold.ttf` | The Barlow Project Authors | https://github.com/jpt/barlow (baixada de https://github.com/google/fonts) | SIL OFL 1.1, texto em `jogo/fontes/BarlowCondensed-OFL.txt` |
+
+Os sons em `jogo/sons/` são do projeto: `ferramentas/gerar_sons.py` calcula as ondas, sem gravação de terceiros.
 
 O relevo do esmalte e do laminado é gerado pela Godot, sem arquivo de terceiros. As cores vêm da paleta em `arte/padroes.py`: a textura só dá a variação.

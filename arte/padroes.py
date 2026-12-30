@@ -7,6 +7,13 @@ PORTA_LARGURA = 0.65
 PORTA_ALTURA = 1.95
 OLHOS = 1.65
 
+# Módulos do carro. O teto fecha em curva, e a curva começa no alto da parede.
+MODULO = 5 * GRADE  # largura de um módulo de parede e de teto
+CURVA_TETO = GRADE
+PAREDE_ALTURA = CARRO[2] - CURVA_TETO
+PAREDE_ESPESSURA = 0.09
+JANELA = (0.90, 0.70, 1.32)  # vão na parede: largura, altura e altura do centro
+
 CHANFRO_METAL = 0.001
 CHANFRO_MOVEL = 0.002
 CHANFRO_ESTRUTURA = 0.004

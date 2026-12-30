@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objeto_solto.gd" id="script"]
+[ext_resource type="PackedScene" path="res://modelos/xicara.glb" id="modelo"]
+[ext_resource type="PackedScene" path="res://modelos/xicara_quebrada.glb" id="quebrado"]
+[ext_resource type="AudioStream" path="res://sons/louca_toque_1.wav" id="toque1"]
+[ext_resource type="AudioStream" path="res://sons/louca_toque_2.wav" id="toque2"]
+[ext_resource type="AudioStream" path="res://sons/louca_toque_3.wav" id="toque3"]
+[ext_resource type="AudioStream" path="res://sons/louca_toque_4.wav" id="toque4"]
+[ext_resource type="AudioStream" path="res://sons/louca_quebra_1.wav" id="quebra1"]
+[ext_resource type="AudioStream" path="res://sons/louca_quebra_2.wav" id="quebra2"]
+[ext_resource type="AudioStream" path="res://sons/louca_quebra_3.wav" id="quebra3"]
+[ext_resource type="AudioStream" path="res://sons/louca_quebra_4.wav" id="quebra4"]
+
+[sub_resource type="PhysicsMaterial" id="louca"]
+friction = 0.35
+bounce = 0.12
+
+[sub_resource type="ConvexPolygonShape3D" id="corpo"]
+points = PackedVector3Array(0.02450, 0.00000, 0.00000, 0.02122, 0.00000, 0.01225, 0.01225, 0.00000, 0.02122, 0.00000, 0.00000, 0.02450, -0.01225, 0.00000, 0.02122, -0.02122, 0.00000, 0.01225, -0.02450, 0.00000, 0.00000, -0.02122, 0.00000, -0.01225, -0.01225, 0.00000, -0.02122, -0.00000, 0.00000, -0.02450, 0.01225, 0.00000, -0.02122, 0.02122, 0.00000, -0.01225, 0.03840, 0.02600, 0.00000, 0.03326, 0.02600, 0.01920, 0.01920, 0.02600, 0.03326, 0.00000, 0.02600, 0.03840, -0.01920, 0.02600, 0.03326, -0.03326, 0.02600, 0.01920, -0.03840, 0.02600, 0.00000, -0.03326, 0.02600, -0.01920, -0.01920, 0.02600, -0.03326, -0.00000, 0.02600, -0.03840, 0.01920, 0.02600, -0.03326, 0.03326, 0.02600, -0.01920, 0.04200, 0.06200, 0.00000, 0.03637, 0.06200, 0.02100, 0.02100, 0.06200, 0.03637, 0.00000, 0.06200, 0.04200, -0.02100, 0.06200, 0.03637, -0.03637, 0.06200, 0.02100, -0.04200, 0.06200, 0.00000, -0.03637, 0.06200, -0.02100, -0.02100, 0.06200, -0.03637, -0.00000, 0.06200, -0.04200, 0.02100, 0.06200, -0.03637, 0.03637, 0.06200, -0.02100)
+
+[sub_resource type="BoxShape3D" id="asa"]
+size = Vector3(0.026, 0.034, 0.009)
+
+[node name="Xicara" type="RigidBody3D"]
+mass = 0.138
+physics_material_override = SubResource("louca")
+script = ExtResource("script")
+quebrado = ExtResource("quebrado")
+sons_toque = Array[AudioStream]([ExtResource("toque1"), ExtResource("toque2"), ExtResource("toque3"), ExtResource("toque4")])
+sons_quebra = Array[AudioStream]([ExtResource("quebra1"), ExtResource("quebra2"), ExtResource("quebra3"), ExtResource("quebra4")])
+
+[node name="Modelo" parent="." instance=ExtResource("modelo")]
+
+[node name="Corpo" type="CollisionShape3D" parent="."]
+shape = SubResource("corpo")
+
+[node name="Asa" type="CollisionShape3D" parent="."]
+position = Vector3(0.0535, 0.036, 0)
+shape = SubResource("asa")
