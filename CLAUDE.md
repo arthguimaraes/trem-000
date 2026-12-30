@@ -17,6 +17,8 @@ Verificação passando, commit feito e `docs/progresso.md` atualizado com o que 
 - Abrir o jogo: `godot --path jogo`. Depois de gerar modelos, ou em um clone novo, rode antes a verificação: ela importa os arquivos.
 - Capturar tela: `uv run --no-project python ferramentas/capturar.py [saida.png] [res://cena.tscn]`. Sem argumentos, grava a cena principal em `capturas/tmp/captura.png`.
 - Gerar modelos: `uv run --no-project python ferramentas/gerar_modelos.py`. Roda cada script de `arte/scripts/` e grava em `jogo/modelos/`.
+- Folha de contato: `uv run --no-project python ferramentas/folha.py macaneta porta_interna`. Grava em `capturas/etapa1/`. As vistas de cada peça ficam em `jogo/ferramentas/folha.gd`.
+- Esferas dos materiais: `godot --path jogo --script res://ferramentas/esferas.gd -- CAMINHO_COMPLETO.png`
 - O hook `Stop` roda a verificação ao encerrar. Versões e caminhos estão em `docs/ambiente.md`.
 
 ## Decisões

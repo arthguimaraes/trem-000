@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materiais/trem.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://texturas/papel_cor.jpg" id="cor"]
+[ext_resource type="Texture2D" path="res://texturas/papel_rug.jpg" id="rug"]
+[ext_resource type="Texture2D" path="res://texturas/papel_normal.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://texturas/manchas.jpg" id="manchas"]
+[ext_resource type="Texture2D" path="res://texturas/riscos.jpg" id="riscos"]
+
+[resource]
+resource_name = "papel"
+shader = ExtResource("shader")
+shader_parameter/contraste_cor = 1.0
+shader_parameter/cor = Color(0.85098, 0.803922, 0.690196, 1)
+shader_parameter/cor_exposta = Color(0.768627, 0.705882, 0.560784, 1)
+shader_parameter/forca_manchas = 0.02
+shader_parameter/forca_normal = 0.8
+shader_parameter/forca_riscos = 0.0
+shader_parameter/limite_exposto = 0.8
+shader_parameter/manchas = ExtResource("manchas")
+shader_parameter/mapa_cor = ExtResource("cor")
+shader_parameter/mapa_normal = ExtResource("normal")
+shader_parameter/mapa_rugosidade = ExtResource("rug")
+shader_parameter/metalico = 0.0
+shader_parameter/riscos = ExtResource("riscos")
+shader_parameter/rugosidade = 0.9
+shader_parameter/rugosidade_gasta = 0.8
+shader_parameter/sujeira = 0.5
+shader_parameter/tamanho_textura = 0.3
+shader_parameter/variacao_rugosidade = 0.6

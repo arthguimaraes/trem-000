@@ -1,0 +1,41 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materiais/trem.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://texturas/manchas.jpg" id="manchas"]
+[ext_resource type="Texture2D" path="res://texturas/riscos.jpg" id="riscos"]
+
+[sub_resource type="FastNoiseLite" id="ruido"]
+frequency = 0.03
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="relevo"]
+seamless = true
+as_normal_map = true
+bump_strength = 2.0
+noise = SubResource("ruido")
+
+[sub_resource type="NoiseTexture2D" id="brilho"]
+seamless = true
+noise = SubResource("ruido")
+
+[resource]
+resource_name = "esmalte"
+shader = ExtResource("shader")
+shader_parameter/cor = Color(0.85098, 0.803922, 0.690196, 1)
+shader_parameter/cor_exposta = Color(0.2, 0.188235, 0.176471, 1)
+shader_parameter/forca_manchas = 0.1
+shader_parameter/forca_normal = 0.12
+shader_parameter/forca_riscos = 0.15
+shader_parameter/limite_exposto = 0.9
+shader_parameter/manchas = ExtResource("manchas")
+shader_parameter/mapa_normal = SubResource("relevo")
+shader_parameter/mapa_rugosidade = SubResource("brilho")
+shader_parameter/metalico = 0.0
+shader_parameter/riscos = ExtResource("riscos")
+shader_parameter/rugosidade = 0.42
+shader_parameter/rugosidade_gasta = 0.45
+shader_parameter/sujeira = 0.5
+shader_parameter/tamanho_textura = 0.12
+shader_parameter/variacao_rugosidade = 0.12
+shader_parameter/verniz = 1.0
+shader_parameter/verniz_rugosidade = 0.04

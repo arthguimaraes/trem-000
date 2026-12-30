@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materiais/trem.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://texturas/manchas.jpg" id="manchas"]
+[ext_resource type="Texture2D" path="res://texturas/riscos.jpg" id="riscos"]
+
+[resource]
+resource_name = "cromo"
+shader = ExtResource("shader")
+shader_parameter/cor = Color(0.72549, 0.737255, 0.729412, 1)
+shader_parameter/cor_exposta = Color(0.788235, 0.713725, 0.560784, 1)
+shader_parameter/forca_manchas = 0.09
+shader_parameter/forca_riscos = 0.22
+shader_parameter/limite_exposto = 1.05
+shader_parameter/manchas = ExtResource("manchas")
+shader_parameter/metalico = 1.0
+shader_parameter/metalico_exposto = 1.0
+shader_parameter/riscos = ExtResource("riscos")
+shader_parameter/rugosidade = 0.05
+shader_parameter/rugosidade_gasta = 0.17
+shader_parameter/sujeira = 0.6

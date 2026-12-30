@@ -1,15 +1,22 @@
 # Progresso
 
-**Etapa atual:** 0, ambiente. Critérios da seção 1.8 atendidos.
+**Etapa atual:** 1, modelos-padrão. Parada à espera da aprovação do estilo pelo Arthur.
 
 **Pronto:**
-- O conector do Blender lê a cena e cria o cubo com chanfro. O script sem interface gera o mesmo arquivo, byte a byte.
-- A Godot mostra o cubo: `capturas/etapa0/cubo.png`.
-- Comandos de verificar, capturar e gerar modelos, anotados em `CLAUDE.md`.
-- O hook `Stop` devolve o trabalho quando a verificação falha. Testado em uma sessão real do Claude Code.
+- `arte/padroes.py` com medidas, paleta e a lista dos doze materiais. Mudar uma medida muda todos os modelos (F06).
+- Doze materiais em `jogo/materiais/`, vistos em esferas nas luzes neutra, âmbar e noturna (F07): `capturas/etapa1/materiais.png`.
+- Maçaneta, porta interna e luminária, com script, ficha e folha de contato em `capturas/etapa1/`. O `diretor-de-arte` revisou as três, e o que barrava a entrega foi corrigido.
+- O parafuso de fenda está em `arte/kit.py`, porque as três peças usam. Falta a ficha dele e o rebite.
+- A verificação confere cor, metálico e nomes dos materiais, e se o desgaste chegou ao modelo.
 
-- A `ESPECIFICACAO.md` da raiz é a versão completa, com o alvo visual da seção 6.1. A pasta repetida `trem-000/` foi apagada.
+**Falta na etapa 1:** modelos-padrão 3 e 5 a 9, `ferramentas/aprovar.py` e a proteção pelo manifesto (F08 e F09).
 
-**Falta decidir (Arthur):** o computador tem uma RTX 5060, e a especificação cita a RTX 4060 Ti. Isso pesa nas metas de desempenho da etapa 2.
+**Falta decidir (Arthur):**
+- Aprovar o estilo das três peças.
+- O computador tem uma RTX 5060, e a especificação cita a RTX 4060 Ti. Isso pesa nas metas de desempenho da etapa 2.
 
-**Próximo passo:** seguir a mensagem da etapa 1 em `PROMPTS.md`. A pasta `arte/aprovados/` nasce com `ferramentas/aprovar.py`, na etapa 1.
+**Próximo passo:** com o estilo aprovado, criar `ferramentas/aprovar.py`, congelar as três peças e seguir para o parafuso com rebite e a poltrona.
+
+**Bom saber:**
+- Os pesos do vértice são: vermelho = desgaste, verde = abertura, azul = emissão. O material lê os três.
+- Vidro não enxerga outro vidro atrás dele. Por isso a lâmpada é leitosa e opaca.

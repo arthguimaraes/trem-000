@@ -70,7 +70,7 @@
         "Gerar de novo os modelos",
         "Confirmar que todos acompanham"
       ],
-      "passa": false
+      "passa": true
     },
     {
       "id": "F07",
@@ -82,7 +82,7 @@
         "Metálico só com 0 ou 1",
         "Nenhum material fora da lista"
       ],
-      "passa": false
+      "passa": true
     },
     {
       "id": "F08",

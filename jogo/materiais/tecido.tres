@@ -1,0 +1,31 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materiais/trem.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://texturas/tecido_cor.jpg" id="cor"]
+[ext_resource type="Texture2D" path="res://texturas/tecido_rug.jpg" id="rug"]
+[ext_resource type="Texture2D" path="res://texturas/tecido_normal.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://texturas/manchas.jpg" id="manchas"]
+[ext_resource type="Texture2D" path="res://texturas/riscos.jpg" id="riscos"]
+
+[resource]
+resource_name = "tecido"
+shader = ExtResource("shader")
+shader_parameter/contraste_cor = 1.0
+shader_parameter/cor = Color(0.121569, 0.227451, 0.188235, 1)
+shader_parameter/cor_exposta = Color(0.227451, 0.333333, 0.282353, 1)
+shader_parameter/forca_manchas = 0.05
+shader_parameter/forca_normal = 1.0
+shader_parameter/forca_riscos = 0.0
+shader_parameter/limite_exposto = 0.8
+shader_parameter/manchas = ExtResource("manchas")
+shader_parameter/mapa_cor = ExtResource("cor")
+shader_parameter/mapa_normal = ExtResource("normal")
+shader_parameter/mapa_rugosidade = ExtResource("rug")
+shader_parameter/metalico = 0.0
+shader_parameter/riscos = ExtResource("riscos")
+shader_parameter/rugosidade = 0.85
+shader_parameter/rugosidade_gasta = 0.7
+shader_parameter/sujeira = 0.6
+shader_parameter/tamanho_textura = 0.28
+shader_parameter/variacao_rugosidade = 0.6
+shader_parameter/veludo = 0.6

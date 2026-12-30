@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materiais/vidro.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://texturas/manchas.jpg" id="manchas"]
+[ext_resource type="Texture2D" path="res://texturas/riscos.jpg" id="riscos"]
+
+[resource]
+resource_name = "vidro"
+shader = ExtResource("shader")
+shader_parameter/cor = Color(0.72549, 0.737255, 0.729412, 1)
+shader_parameter/leitoso = 0.25
+shader_parameter/manchas = ExtResource("manchas")
+shader_parameter/metalico = 0.0
+shader_parameter/refracao = 0.012
+shader_parameter/riscos = ExtResource("riscos")
+shader_parameter/rugosidade = 0.12

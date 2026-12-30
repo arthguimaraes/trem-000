@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://modelos/porta_interna.glb" id="1"]
+[ext_resource type="PackedScene" path="res://modelos/macaneta.glb" id="2"]
+
+[node name="PortaInterna" instance=ExtResource("1")]
+
+[node name="MacanetaCabine" parent="folha/encaixe_cabine" instance=ExtResource("2")]
+
+[node name="MacanetaCorredor" parent="folha/encaixe_corredor" instance=ExtResource("2")]
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="alavanca" parent="folha/encaixe_corredor/MacanetaCorredor"]
+rotation_degrees = Vector3(0, 0, 180)
+
+[editable path="folha/encaixe_corredor/MacanetaCorredor"]

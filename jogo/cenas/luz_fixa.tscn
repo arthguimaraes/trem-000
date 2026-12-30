@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ferramentas/luz_fixa.gd" id="1"]
+[ext_resource type="Texture2D" path="res://texturas/estudio.hdr" id="2"]
+
+[sub_resource type="PanoramaSkyMaterial" id="panorama"]
+panorama = ExtResource("2")
+
+[sub_resource type="Sky" id="ceu"]
+sky_material = SubResource("panorama")
+radiance_size = 4
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 1
+background_color = Color(0.5, 0.5, 0.5, 1)
+sky = SubResource("ceu")
+sky_rotation = Vector3(0, 3.35, 0)
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 0.06
+ssao_intensity = 1.5
+ssil_enabled = true
+ssil_radius = 0.3
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.0
+glow_hdr_threshold = 2.0
+
+[node name="LuzFixa" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Principal" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-42, -38, 0)
+light_energy = 1.3
+shadow_blur = 2.0
+shadow_enabled = true
+shadow_bias = 0.002
+shadow_normal_bias = 0.3
+directional_shadow_mode = 0
+directional_shadow_max_distance = 6.0
+
+[node name="Recorte" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-18, 140, 0)
+light_energy = 0.5

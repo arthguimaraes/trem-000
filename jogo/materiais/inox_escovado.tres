@@ -1,0 +1,32 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materiais/trem.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://texturas/inox_cor.jpg" id="cor"]
+[ext_resource type="Texture2D" path="res://texturas/inox_rug.jpg" id="rug"]
+[ext_resource type="Texture2D" path="res://texturas/inox_normal.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://texturas/manchas.jpg" id="manchas"]
+[ext_resource type="Texture2D" path="res://texturas/riscos.jpg" id="riscos"]
+
+[resource]
+resource_name = "inox_escovado"
+shader = ExtResource("shader")
+shader_parameter/anisotropia = 0.45
+shader_parameter/contraste_cor = 0.5
+shader_parameter/cor = Color(0.72549, 0.737255, 0.729412, 1)
+shader_parameter/cor_exposta = Color(0.72549, 0.737255, 0.729412, 1)
+shader_parameter/forca_manchas = 0.05
+shader_parameter/forca_normal = 0.7
+shader_parameter/forca_riscos = 0.25
+shader_parameter/limite_exposto = 2.0
+shader_parameter/manchas = ExtResource("manchas")
+shader_parameter/mapa_cor = ExtResource("cor")
+shader_parameter/mapa_normal = ExtResource("normal")
+shader_parameter/mapa_rugosidade = ExtResource("rug")
+shader_parameter/metalico = 1.0
+shader_parameter/metalico_exposto = 1.0
+shader_parameter/riscos = ExtResource("riscos")
+shader_parameter/rugosidade = 0.34
+shader_parameter/rugosidade_gasta = 0.24
+shader_parameter/sujeira = 0.55
+shader_parameter/tamanho_textura = 0.35
+shader_parameter/variacao_rugosidade = 0.35

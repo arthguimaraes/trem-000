@@ -1,0 +1,33 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materiais/trem.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://texturas/jacaranda_cor.jpg" id="cor"]
+[ext_resource type="Texture2D" path="res://texturas/jacaranda_rug.jpg" id="rug"]
+[ext_resource type="Texture2D" path="res://texturas/jacaranda_normal.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://texturas/manchas.jpg" id="manchas"]
+[ext_resource type="Texture2D" path="res://texturas/riscos.jpg" id="riscos"]
+
+[resource]
+resource_name = "jacaranda_verniz"
+shader = ExtResource("shader")
+shader_parameter/cor = Color(0.231373, 0.12549, 0.0941176, 1)
+shader_parameter/cor_exposta = Color(0.431373, 0.290196, 0.2, 1)
+shader_parameter/forca_manchas = 0.12
+shader_parameter/forca_normal = 0.8
+shader_parameter/forca_riscos = 0.18
+shader_parameter/limite_exposto = 0.78
+shader_parameter/manchas = ExtResource("manchas")
+shader_parameter/mapa_cor = ExtResource("cor")
+shader_parameter/mapa_normal = ExtResource("normal")
+shader_parameter/mapa_rugosidade = ExtResource("rug")
+shader_parameter/metalico = 0.0
+shader_parameter/riscos = ExtResource("riscos")
+shader_parameter/rugosidade = 0.5
+shader_parameter/rugosidade_gasta = 0.6
+shader_parameter/sujeira = 0.6
+shader_parameter/tamanho_textura = 2.43
+shader_parameter/variacao_rugosidade = 0.7
+shader_parameter/verniz = 0.7
+shader_parameter/verniz_rugosidade = 0.07
+shader_parameter/matiz = 0.0
+shader_parameter/desgaste_no_veio = 0.12

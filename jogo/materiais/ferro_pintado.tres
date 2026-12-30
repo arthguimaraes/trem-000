@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materiais/trem.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://texturas/ferro_rug.jpg" id="rug"]
+[ext_resource type="Texture2D" path="res://texturas/ferro_normal.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://texturas/manchas.jpg" id="manchas"]
+[ext_resource type="Texture2D" path="res://texturas/riscos.jpg" id="riscos"]
+
+[resource]
+resource_name = "ferro_pintado"
+shader = ExtResource("shader")
+shader_parameter/cor = Color(0.85098, 0.803922, 0.690196, 1)
+shader_parameter/cor_exposta = Color(0.54902, 0.552941, 0.541176, 1)
+shader_parameter/forca_manchas = 0.14
+shader_parameter/forca_normal = 0.9
+shader_parameter/forca_riscos = 0.2
+shader_parameter/limite_exposto = 0.85
+shader_parameter/manchas = ExtResource("manchas")
+shader_parameter/mapa_normal = ExtResource("normal")
+shader_parameter/mapa_rugosidade = ExtResource("rug")
+shader_parameter/metalico = 0.0
+shader_parameter/metalico_exposto = 1.0
+shader_parameter/riscos = ExtResource("riscos")
+shader_parameter/rugosidade = 0.55
+shader_parameter/rugosidade_gasta = 0.5
+shader_parameter/sujeira = 0.6
+shader_parameter/tamanho_textura = 0.4
+shader_parameter/variacao_rugosidade = 0.8
+shader_parameter/verniz = 0.1
+shader_parameter/verniz_rugosidade = 0.4

@@ -1,0 +1,39 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materiais/trem.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://texturas/manchas.jpg" id="manchas"]
+[ext_resource type="Texture2D" path="res://texturas/riscos.jpg" id="riscos"]
+
+[sub_resource type="FastNoiseLite" id="ruido"]
+frequency = 0.2
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="relevo"]
+seamless = true
+as_normal_map = true
+bump_strength = 2.0
+noise = SubResource("ruido")
+
+[sub_resource type="NoiseTexture2D" id="brilho"]
+seamless = true
+noise = SubResource("ruido")
+
+[resource]
+resource_name = "laminado"
+shader = ExtResource("shader")
+shader_parameter/cor = Color(0.85098, 0.803922, 0.690196, 1)
+shader_parameter/cor_exposta = Color(0.701961, 0.635294, 0.513725, 1)
+shader_parameter/forca_manchas = 0.16
+shader_parameter/forca_normal = 0.05
+shader_parameter/forca_riscos = 0.25
+shader_parameter/limite_exposto = 0.95
+shader_parameter/manchas = ExtResource("manchas")
+shader_parameter/mapa_normal = SubResource("relevo")
+shader_parameter/mapa_rugosidade = SubResource("brilho")
+shader_parameter/metalico = 0.0
+shader_parameter/riscos = ExtResource("riscos")
+shader_parameter/rugosidade = 0.36
+shader_parameter/rugosidade_gasta = 0.55
+shader_parameter/sujeira = 0.5
+shader_parameter/tamanho_textura = 0.05
+shader_parameter/variacao_rugosidade = 0.12

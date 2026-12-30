@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://materiais/trem.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://texturas/borracha_rug.jpg" id="rug"]
+[ext_resource type="Texture2D" path="res://texturas/borracha_normal.jpg" id="normal"]
+[ext_resource type="Texture2D" path="res://texturas/manchas.jpg" id="manchas"]
+[ext_resource type="Texture2D" path="res://texturas/riscos.jpg" id="riscos"]
+
+[resource]
+resource_name = "borracha"
+shader = ExtResource("shader")
+shader_parameter/cor = Color(0.054902, 0.0941176, 0.133333, 1)
+shader_parameter/cor_exposta = Color(0.105882, 0.141176, 0.172549, 1)
+shader_parameter/forca_manchas = 0.1
+shader_parameter/forca_normal = 0.5
+shader_parameter/forca_riscos = 0.1
+shader_parameter/limite_exposto = 1.5
+shader_parameter/manchas = ExtResource("manchas")
+shader_parameter/mapa_normal = ExtResource("normal")
+shader_parameter/mapa_rugosidade = ExtResource("rug")
+shader_parameter/metalico = 0.0
+shader_parameter/riscos = ExtResource("riscos")
+shader_parameter/rugosidade = 0.72
+shader_parameter/rugosidade_gasta = 0.45
+shader_parameter/sujeira = 0.4
+shader_parameter/tamanho_textura = 0.3
+shader_parameter/variacao_rugosidade = 0.8
