@@ -1,0 +1,24 @@
+# Ambiente
+
+Conferido em 30 de dezembro de 2026.
+
+| Item | Versão | Caminho |
+|---|---|---|
+| Windows | 11 Pro 10.0.26200 | |
+| Placa de vídeo | GeForce RTX 5060, 8 GB, driver 621.47 | |
+| Godot, sem .NET | 4.8.stable.official.6b1d9928d | `%LOCALAPPDATA%\Microsoft\WinGet\Links\godot.exe` |
+| Blender | 5.3.1 | `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` |
+| Conector do Blender Lab | | `%USERPROFILE%\.local\bin\blender-mcp.exe`, porta 9876 |
+| uv | 0.14.0 | `%LOCALAPPDATA%\Microsoft\WinGet\Links\uv.exe` |
+| Python usado pelo `uv run` | 3.13.17 | gerenciado pelo uv |
+| Git | 2.56.1 | `C:\Program Files\Git\cmd\git.exe` |
+| Claude Code | 2.1.357 | `%USERPROFILE%\.local\bin\claude.exe` |
+
+- A especificação cita a RTX 4060 Ti como placa de referência. Este computador tem uma RTX 5060. As medições de desempenho daqui valem para a 5060.
+- A verificação falha se a Godot não for a 4.8 estável.
+- O caminho do Blender está em `ferramentas/programas.py`. Se o Blender for atualizado, mude ali e aqui.
+- O `.glb` gerado muda de uma versão do Blender para outra. Depois de atualizar, rode `gerar_modelos.py` e confira os modelos.
+
+## Hook Stop
+
+Fica em `.claude/settings.json` e roda `ferramentas/verificar.py --hook` quando o Claude Code vai encerrar. Se algo falha, o erro volta para ele corrigir. Se continuar falhando na parada seguinte, ele pode parar, e o Arthur recebe o aviso.

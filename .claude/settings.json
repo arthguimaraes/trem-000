@@ -6,5 +6,25 @@
     "deny": [
       "Edit(./arte/aprovados/**)"
     ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "run",
+              "--no-project",
+              "python",
+              "${CLAUDE_PROJECT_DIR}/ferramentas/verificar.py",
+              "--hook"
+            ],
+            "statusMessage": "Verificando o projeto"
+          }
+        ]
+      }
+    ]
   }
 }

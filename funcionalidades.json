@@ -11,7 +11,7 @@
         "Pedir a lista de objetos",
         "Resposta cita Cube, Camera e Light"
       ],
-      "passa": false
+      "passa": true
     },
     {
       "id": "F02",
@@ -23,7 +23,7 @@
         "Exportar .glb",
         "Capturar a cena na Godot e abrir a imagem"
       ],
-      "passa": false
+      "passa": true
     },
     {
       "id": "F03",
@@ -34,7 +34,7 @@
         "Rodar o script pelo terminal",
         "Comparar medidas com o modelo feito pelo conector"
       ],
-      "passa": false
+      "passa": true
     },
     {
       "id": "F04",
@@ -46,7 +46,7 @@
         "Comandos anotados no CLAUDE.md",
         "Versões e caminhos em docs/ambiente.md"
       ],
-      "passa": false
+      "passa": true
     },
     {
       "id": "F05",
@@ -58,7 +58,7 @@
         "Ver o hook devolver o erro",
         "Remover a fala e ver a verificação passar"
       ],
-      "passa": false
+      "passa": true
     },
     {
       "id": "F06",

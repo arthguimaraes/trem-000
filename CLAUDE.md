@@ -13,7 +13,11 @@ Verificação passando, commit feito e `docs/progresso.md` atualizado com o que 
 
 ## Comandos
 - Textos: `uv run --no-project python ferramentas/verificar_textos.py`
-- Os demais são criados na etapa 0. Anote aqui os comandos exatos de verificar tudo, abrir o jogo, capturar tela e gerar modelos.
+- Verificar tudo: `uv run --no-project python ferramentas/verificar.py`
+- Abrir o jogo: `godot --path jogo`
+- Capturar tela: `uv run --no-project python ferramentas/capturar.py [saida.png] [res://cena.tscn]`. Sem argumentos, grava a cena principal em `capturas/tmp/captura.png`.
+- Gerar modelos: `uv run --no-project python ferramentas/gerar_modelos.py`. Roda cada script de `arte/scripts/` e grava em `jogo/modelos/`.
+- O hook `Stop` roda a verificação ao encerrar. Versões e caminhos estão em `docs/ambiente.md`.
 
 ## Decisões
 - Trabalhe em uma etapa por vez. As decisões marcadas na seção 9 são do Arthur: mostre as evidências e pare.

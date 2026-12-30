@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://modelos/cubo_teste.glb" id="1"]
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 1
+background_color = Color(0.055, 0.094, 0.133, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.12
+
+[sub_resource type="PlaneMesh" id="chao"]
+size = Vector2(4, 4)
+
+[node name="ProvaCubo" type="Node3D"]
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Luz" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.384615, -0.716413, 0.582086, 0, 0.630593, 0.776114, -0.923077, -0.298505, 0.242536, 1.2, 1.6, 0.5)
+light_energy = 0.6
+shadow_enabled = true
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(0.852601, -0.202117, 0.481892, 0, 0.922171, 0.386782, -0.522562, -0.32977, 0.786244, 0.38, 0.42, 0.62)
+fov = 35.0
+near = 0.01
+
+[node name="Chao" type="MeshInstance3D" parent="."]
+mesh = SubResource("chao")
+
+[node name="Cubo" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
